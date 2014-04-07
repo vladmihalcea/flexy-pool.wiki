@@ -44,8 +44,17 @@ public class FlexyPoolConfiguration {
                 uniqueId,
                 poolingDataSource,
                 CodahaleMetrics.FACTORY,
-                BoneCPDataSourcePoolAdapter.FACTORY
+                BoneCPPoolAdapter.FACTORY
         ).build();
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<BoneCPDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<BoneCPDataSource>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+                new RetryConnectionAcquiringStrategy.Factory(2)
+        );
     }
 }
 ----
@@ -53,11 +62,25 @@ public class FlexyPoolConfiguration {
 [source,xml]
 ----
 <bean id="configurationBuilder" class="com.vladmihalcea.flexypool.config.Configuration$Builder">
-        <constructor-arg value="uniqueId"/>
-        <constructor-arg ref="poolingDataSource"/>
-        <constructor-arg value="#{ T(com.vladmihalcea.flexypool.metric.codahale.CodahaleMetrics).FACTORY }"/>
-        <constructor-arg value="#{ T(com.vladmihalcea.flexypool.adaptor.BoneCPDataSourcePoolAdapter).FACTORY }"/>
-    </bean>
+	<constructor-arg value="uniqueId"/>
+	<constructor-arg ref="poolingDataSource"/>
+	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.metric.codahale.CodahaleMetrics).FACTORY }"/>
+	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.adaptor.BoneCPPoolAdapter).FACTORY }"/>
+</bean>
 
 <bean id="configuration" factory-bean="configurationBuilder" factory-method="build"/>
+
+<bean id="dataSource" class="com.vladmihalcea.flexypool.FlexyPoolDataSource" init-method="start" destroy-method="stop">
+	<constructor-arg ref="configuration"/>
+	<constructor-arg>
+		<array>
+			<bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory">
+				<constructor-arg value="5"/>
+			</bean>
+			<bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
+				<constructor-arg value="2"/>
+			</bean>
+		</array>
+	</constructor-arg>
+</bean>
 ----
