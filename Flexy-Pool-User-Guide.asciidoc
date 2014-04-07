@@ -1,4 +1,4 @@
-. Maven Dependency
+= Maven Dependency
 
 First you need to configure the maven dependency associated to your current project connection pool.
 
