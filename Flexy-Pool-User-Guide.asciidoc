@@ -1,0 +1,30 @@
+. Maven Dependency
+
+First you need to configure the maven dependency associated to your current project connection pool.
+
+. . http://docs.codehaus.org/display/BTM/Home[Bitronix Transaction Manager]
+
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-btm</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+
+. . http://commons.apache.org/proper/commons-dbcp/[Apache DBCP]
+
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-dbcp</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+
+. . http://commons.apache.org/proper/commons-dbcp/[Apache DBCP 2]
+
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-dbcp2</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+
+
+. Target connection pool
