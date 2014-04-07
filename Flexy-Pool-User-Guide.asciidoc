@@ -29,5 +29,33 @@ First you need to configure the maven dependency associated to your current proj
 	<version>${flexy-pool.version}</version>
 </dependency>
 ----
+* http://www.mchange.com/projects/c3p0/[C3P0]
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-c3p0</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
+* http://jolbox.com/[BoneCP]
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-bonecp</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
+* http://brettwooldridge.github.io/HikariCP/[HikariCP]
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea</groupId>
+	<artifactId>flexy-hikaricp</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
 
-. Target connection pool
+== Target connection pool
+
