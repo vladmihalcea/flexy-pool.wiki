@@ -55,6 +55,15 @@ public class FlexyPoolConfiguration {
                 BitronixPoolAdapter.FACTORY
         ).build();
     }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<PoolingDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<PoolingDataSource>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+                new RetryConnectionAcquiringStrategy.Factory(2)
+        );
+    }
 }
 ----
 ==== Spring XML Configuration
@@ -68,4 +77,18 @@ public class FlexyPoolConfiguration {
 </bean>
 
 <bean id="configuration" factory-bean="configurationBuilder" factory-method="build"/>
+
+<bean id="dataSource" class="com.vladmihalcea.flexypool.FlexyPoolDataSource" init-method="start" destroy-method="stop">
+	<constructor-arg ref="configuration"/>
+	<constructor-arg>
+		<array>
+			<bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory">
+				<constructor-arg value="5"/>
+			</bean>
+			<bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
+				<constructor-arg value="2"/>
+			</bean>
+		</array>
+	</constructor-arg>
+</bean>
 ----
