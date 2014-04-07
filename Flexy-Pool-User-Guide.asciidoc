@@ -59,3 +59,93 @@ First you need to configure the maven dependency associated to your current proj
 
 == Target connection pool
 
+Each project has a custom DataSource implementation, which we'll identify as a *poolingDataSource*.
+
+* http://docs.codehaus.org/display/BTM/Home[Bitronix Transaction Manager]
+[source,xml]
+----
+<bean id="poolingDataSource" class="bitronix.tm.resource.jdbc.PoolingDataSource" init-method="init"
+          destroy-method="close">
+	<property name="className" value="bitronix.tm.resource.jdbc.lrc.LrcXADataSource"/>
+	<property name="uniqueName" value="testDataSource"/>
+	<property name="minPoolSize" value="1"/>
+	<property name="maxPoolSize" value="3"/>
+	<property name="acquisitionTimeout" value="1"/>
+	<property name="allowLocalTransactions" value="false"/>
+	<property name="driverProperties">
+		<props>
+			<prop key="user">${jdbc.username}</prop>
+			<prop key="password">${jdbc.password}</prop>
+			<prop key="url">${jdbc.url}</prop>
+			<prop key="driverClassName">${jdbc.driverClassName}</prop>
+		</props>
+	</property>
+</bean>
+----
+* http://commons.apache.org/proper/commons-dbcp/[Apache DBCP]
+[source,xml]
+----
+<bean id="poolingDataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+	<property name="driverClassName" value="${jdbc.driverClassName}" />
+	<property name="url" value="${jdbc.url}" />
+	<property name="username" value="${jdbc.username}" />
+	<property name="password" value="${jdbc.password}" />
+	<property name="maxActive" value="3"/>
+	<property name="maxWait" value="1000"/>
+</bean>
+----
+* http://commons.apache.org/proper/commons-dbcp/[Apache DBCP 2]
+[source,xml]
+----
+<bean id="poolingDataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+	<property name="driverClassName" value="${jdbc.driverClassName}" />
+	<property name="url" value="${jdbc.url}" />
+	<property name="username" value="${jdbc.username}" />
+	<property name="password" value="${jdbc.password}" />
+	<property name="maxTotal" value="3"/>
+	<property name="maxWaitMillis" value="1000"/>
+</bean>
+----
+* http://www.mchange.com/projects/c3p0/[C3P0]
+[source,xml]
+----
+<bean id="poolingDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+	<property name="driverClass" value="${jdbc.driverClassName}" />
+	<property name="jdbcUrl" value="${jdbc.url}" />
+	<property name="user" value="${jdbc.username}" />
+	<property name="password" value="${jdbc.password}" />
+	<property name="maxPoolSize" value="3"/>
+	<property name="checkoutTimeout" value="1000"/>
+</bean>
+----
+* http://jolbox.com/[BoneCP]
+[source,xml]
+----
+<bean id="poolingDataSource" class="com.jolbox.bonecp.BoneCPDataSource" destroy-method="close">
+	<property name="driverClass" value="${jdbc.driverClassName}" />
+	<property name="jdbcUrl" value="${jdbc.url}" />
+	<property name="username" value="${jdbc.username}" />
+	<property name="password" value="${jdbc.password}" />
+	<property name="maxConnectionsPerPartition" value="3"/>
+	<property name="partitionCount" value="1"/>
+	<property name="connectionTimeoutInMs" value="1000"/>
+</bean>
+----
+* http://brettwooldridge.github.io/HikariCP/[HikariCP]
+[source,xml]
+----
+<bean id="poolingDataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+	<property name="dataSourceClassName" value="${jdbc.dataSourceClassName}" />
+	<property name="dataSourceProperties">
+		<props>
+			<prop key="url">${jdbc.url}</prop>
+			<prop key="user">${jdbc.username}</prop>
+			<prop key="password">${jdbc.password}</prop>
+		</props>
+	</property>
+	<property name="minimumPoolSize" value="1"/>
+	<property name="maximumPoolSize" value="3"/>
+	<property name="connectionTimeout" value="1000"/>
+</bean>
+----
+
