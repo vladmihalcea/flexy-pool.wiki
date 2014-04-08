@@ -42,9 +42,13 @@ public class FlexyPoolConfiguration {
         return new Configuration.Builder<ComboPooledDataSource>(
                 uniqueId,
                 poolingDataSource,
-                CodahaleMetrics.FACTORY,
                 C3P0PoolAdapter.FACTORY
-        ).build();
+        )
+        .setMetricsFactory(CodahaleMetrics.INSTANCE)
+        .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
+        .setJmxEnabled(true)
+        .setMetricLogReporterPeriod(5)
+        .build();
     }
 
     @Bean(initMethod = "start", destroyMethod = "stop")
@@ -63,7 +67,6 @@ public class FlexyPoolConfiguration {
 <bean id="configurationBuilder" class="com.vladmihalcea.flexypool.config.Configuration$Builder">
 	<constructor-arg value="uniqueId"/>
 	<constructor-arg ref="poolingDataSource"/>
-	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.metric.codahale.CodahaleMetrics).FACTORY }"/>
 	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.adaptor.C3P0PoolAdapter).FACTORY }"/>
 </bean>
 
