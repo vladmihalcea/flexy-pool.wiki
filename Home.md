@@ -1,1 +1,38 @@
-Welcome to the flexy-pool wiki!
+= flexy-pool
+Author <mih_vlad@yahoo.com>
+v1.0.0, 2014-02-25
+
+:toc:
+:imagesdir: images
+:homepage: http://vladmihalcea.com/
+
+== Introduction
+
+The flexy-pool library brings adaptability to a given Connection Pool, allowing it to resize on demand.
+This is very handy since most connection pools offer a limited set of dynamic configuration strategies.
+
+== Features 
+
+* extensive connection pool support
+** http://docs.codehaus.org/display/BTM/Home[Bitronix Transaction Manager]
+** http://commons.apache.org/proper/commons-dbcp/[Apache DBCP]
+** http://commons.apache.org/proper/commons-dbcp/[Apache DBCP2]
+** http://www.mchange.com/projects/c3p0/[C3P0]
+** http://jolbox.com/[BoneCP]
+** http://brettwooldridge.github.io/HikariCP/[HikariCP]
+* statistics support
+** source connection acquiring time histogram
+** total connection acquiring time histogram
+** retries attempts histogram
+** maximum CP size histogram
+** connection request count histogram
+** connection lease time histogram
+
+== Documentation 
+
+https://github.com/vladmihalcea/flexy-pool/wiki/Flexy-Pool-User-Guide[Flexy Pool User Guide]
+
+== 1.0 Release TODO list
+
+* explain jmx metrics
+* add real-life case study
