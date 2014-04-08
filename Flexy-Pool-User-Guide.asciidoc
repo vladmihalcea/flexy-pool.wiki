@@ -152,3 +152,16 @@ A DBCP example setting the *initial* maximum size and the acquiring timeout inte
 ----
 
 ===== RetryConnectionAcquiringStrategy
+
+This strategy is useful for those connection pools lacking a connection acquiring retry mechanism.
+
+[cols="3*", options="header"] 
+|===
+|Parameter name
+|Optional
+|Description
+
+|retryAttempts
+|false
+|This is the maximum number of retries attempts before giving up.
+|===
