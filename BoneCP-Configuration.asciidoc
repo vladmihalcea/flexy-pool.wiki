@@ -43,7 +43,6 @@ public class FlexyPoolConfiguration {
         return new Configuration.Builder<BoneCPDataSource>(
                 uniqueId,
                 poolingDataSource,
-                CodahaleMetrics.FACTORY,
                 BoneCPPoolAdapter.FACTORY
         ).build();
     }
@@ -64,7 +63,6 @@ public class FlexyPoolConfiguration {
 <bean id="configurationBuilder" class="com.vladmihalcea.flexypool.config.Configuration$Builder">
 	<constructor-arg value="uniqueId"/>
 	<constructor-arg ref="poolingDataSource"/>
-	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.metric.codahale.CodahaleMetrics).FACTORY }"/>
 	<constructor-arg value="#{ T(com.vladmihalcea.flexypool.adaptor.BoneCPPoolAdapter).FACTORY }"/>
 </bean>
 
