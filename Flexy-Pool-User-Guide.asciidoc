@@ -34,7 +34,7 @@ public Configuration<ComboPooledDataSource> configuration() {
 } 
 ----
 
-[cols="3*", options="header"] 
+[cols="5*", options="header"] 
 |===
 |Parameter name
 |Parameter type
