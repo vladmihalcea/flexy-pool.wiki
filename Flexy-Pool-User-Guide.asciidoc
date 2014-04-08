@@ -38,33 +38,49 @@ public Configuration<ComboPooledDataSource> configuration() {
 |===
 |Parameter name
 |Parameter type
+|Optional
+|Default value
 |Description
 
 |uniqueName
 |Supplied through Configuration.Builder constructor
+|false
+|N/A
 |Each Flexy Pool instance requires a unique name so that JMX domains won't clash
 
 |targetDataSource
 |Supplied through Configuration.Builder constructor
+|false
+|N/A
 |The target DataSource we are monitoring
 
 |poolAdapterFactory
 |Supplied through Configuration.Builder constructor
+|false
+|N/A
 |The specific pool adaptor factory associated to the target DataSource
 
 |metricsFactory
-|[Optional] Supplied through Configuration.Builder setMetricsFactory
+|Supplied through Configuration.Builder setMetricsFactory
+|true
+|CodahaleMetrics.INSTANCE
 |The metrics factory allows to customize the metrics implementation. A http://metrics.codahale.com/[Coda Hale] implementation is being supplied.
 
 |connectionProxyFactory
-|[Optional] Supplied through Configuration.Builder setConnectionProxyFactory
+|Supplied through Configuration.Builder setConnectionProxyFactory
+|true
+|JdkConnectionProxyFactory.INSTANCE
 |The connection proxy provider. A JDK Dynamic Proxies implementation is being supplied.
 
 |jmxEnabled
-|[Optional] Supplied through Configuration.Builder setJmxEnabled
+|Supplied through Configuration.Builder setJmxEnabled
+|true
+|true
 |Specifies if the jmx service is enabled.
 
 |metricLogReporterPeriod
-|[Optional] Supplied through Configuration.Builder setMetricLogReporterPeriod
+|Supplied through Configuration.Builder setMetricLogReporterPeriod
+|true
+|5
 |Specifies the metrics log reported interval.
 |===
