@@ -84,3 +84,44 @@ public Configuration<ComboPooledDataSource> configuration() {
 |5
 |Specifies the metrics log reported interval.
 |===
+
+==== Data Source
+
+[source,java]
+----
+@Bean(initMethod = "start", destroyMethod = "stop")
+public FlexyPoolDataSource dataSource() {
+	Configuration<HikariDataSource> configuration = configuration();
+	return new FlexyPoolDataSource<HikariDataSource>(configuration,
+			new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+			new RetryConnectionAcquiringStrategy.Factory(2)
+	);
+}
+----
+
+[cols="3*", options="header"] 
+|===
+|Parameter name
+|Optional
+|Description
+
+|configuration
+|false
+|Each Flexy Pool instance requires it's own configuration
+
+|strategies
+|true
+|The strategies will be applied when fetching a connection from the target connection pool. You can set up any number of strategies and they will be applied in the same order they were supplied.
+|===
+
+==== Strategies
+
+A Strategy is connection acquiring safety mechanisms, a resort that's called when a connection is not successfully fetched from the target Connection Pool. You can define your own Strategies, since this is a trivial job to do.
+
+Flexy Pool comes with the following default strategies
+
+===== IncrementPoolOnTimeoutConnectionAcquiringStrategy
+
+
+
+===== RetryConnectionAcquiringStrategy
