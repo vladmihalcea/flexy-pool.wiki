@@ -122,6 +122,33 @@ Flexy Pool comes with the following default strategies
 
 ===== IncrementPoolOnTimeoutConnectionAcquiringStrategy
 
+This strategy will increment the target connection pool maximum size on connection acquire timeout. 
 
+[cols="3*", options="header"] 
+|===
+|Parameter name
+|Optional
+|Description
+
+|maxOverflowPoolSize
+|false
+|This is the maximum limit a target connection pool can stretch to.
+|===
+
+This is strongly related to your target connection pool which will have an *initial* maximum size that can stretch up to the *maxOverflowPoolSize*. It's safe to set the target connection pool acquiring timeout interval to a value that's appropriate for your application wait expectations. You might also set the connection expiring interval to free up unused connections, releasing them when they are no longer required.
+
+A DBCP example setting the *initial* maximum size and the acquiring timeout interval.
+
+[source,xml]
+----
+<bean id="poolingDataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+	<property name="driverClassName" value="${jdbc.driverClassName}" />
+	<property name="url" value="${jdbc.url}" />
+	<property name="username" value="${jdbc.username}" />
+	<property name="password" value="${jdbc.password}" />
+	<property name="maxActive" value="3"/>
+	<property name="maxWait" value="100"/>
+</bean>
+----
 
 ===== RetryConnectionAcquiringStrategy
