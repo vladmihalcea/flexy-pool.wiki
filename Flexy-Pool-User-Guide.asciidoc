@@ -10,3 +10,61 @@ Depending on your current project connection pool choice you need to follow one 
 * https://github.com/vladmihalcea/flexy-pool/wiki/HikariCP-Configuration[HikariCP]
 
 === Flexy Pool Settings
+
+==== Configuration
+
+Each Flexy Pool instance requires a certain Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance.
+
+A full Configuration would look like this:
+
+[source,java]
+----
+@Bean
+public Configuration<ComboPooledDataSource> configuration() {
+	return new Configuration.Builder<ComboPooledDataSource>(
+			uniqueId,
+			poolingDataSource,
+			C3P0PoolAdapter.FACTORY
+	)
+	.setMetricsFactory(CodahaleMetrics.INSTANCE)
+	.setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
+	.setJmxEnabled(true)
+	.setMetricLogReporterPeriod(5)
+	.build();
+} 
+----
+
+[cols="3*", options="header"] 
+|===
+|Parameter name
+|Parameter type
+|Description
+
+|uniqueName
+|Supplied through Configuration.Builder constructor
+|Each Flexy Pool instance requires a unique name so that JMX domains won't clash
+
+|targetDataSource
+|Supplied through Configuration.Builder constructor
+|The target DataSource we are monitoring
+
+|poolAdapterFactory
+|Supplied through Configuration.Builder constructor
+|The specific pool adaptor factory associated to the target DataSource
+
+|metricsFactory
+|[Optional] Supplied through Configuration.Builder setMetricsFactory
+|The metrics factory allows to customize the metrics implementation. A http://metrics.codahale.com/[Coda Hale] implementation is being supplied.
+
+|connectionProxyFactory
+|[Optional] Supplied through Configuration.Builder setConnectionProxyFactory
+|The connection proxy provider. A JDK Dynamic Proxies implementation is being supplied.
+
+|jmxEnabled
+|[Optional] Supplied through Configuration.Builder setJmxEnabled
+|Specifies if the jmx service is enabled.
+
+|metricLogReporterPeriod
+|[Optional] Supplied through Configuration.Builder setMetricLogReporterPeriod
+|Specifies the metrics log reported interval.
+|===
