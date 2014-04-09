@@ -23,17 +23,17 @@ A full Configuration would look like this:
 public class FlexyPoolConfiguration {
 
     @Autowired
-    private ComboPooledDataSource poolingDataSource;
+    private PoolingDataSource poolingDataSource;
 
     @Value("${flexy.pool.uniqueId}")
     private String uniqueId;
 
     @Bean
-    public Configuration<ComboPooledDataSource> configuration() {
-        return new Configuration.Builder<ComboPooledDataSource>(
+    public Configuration<PoolingDataSource> configuration() {
+        return new Configuration.Builder<PoolingDataSource>(
                 uniqueId,
                 poolingDataSource,
-                C3P0PoolAdapter.FACTORY
+                BitronixPoolAdapter.FACTORY
         )
         .setMetricsFactory(CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY)
         .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
@@ -44,8 +44,8 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<ComboPooledDataSource> configuration = configuration();
-        return new FlexyPoolDataSource<ComboPooledDataSource>(configuration,
+        Configuration<PoolingDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<PoolingDataSource>(configuration,
                 new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
                 new RetryConnectionAcquiringStrategy.Factory(2)
         );
