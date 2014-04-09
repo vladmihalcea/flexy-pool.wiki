@@ -1,0 +1,70 @@
+== Introduction
+
+Plexy Pool defaults to http://metrics.codahale.com/manual/core[Codahale] when dealing with Metrics, but you are free to supply your own MetricsFactory implementation, if that's suits you better.
+
+== Codahale Metrics
+
+Make sure you read the Codahale manual first, especially the Reservoir section as it greatly influences the Metrics results. 
+
+=== Codahale Reservoirs
+
+Basically there are four reservoir options:
+
+* http://metrics.codahale.com/manual/core/#uniform-reservoirs[Uniform Reservoir] is useful when you are interested in all the data that was ever produced as opposed to a time window data snapshot.
+
+* http://metrics.codahale.com/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and Flexy Pool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
+
+* http://metrics.codahale.com/manual/core/#sliding-window-reservoirs[Sliding Window Reservoir] only considers *the last N data entries*, so the metrics are meaningful only for the most recent data.
+
+* http://metrics.codahale.com/manual/core/#sliding-time-window-reservoirs[Sliding Time Window Reservoir] only considers *the last N seconds of data entries*, so the metrics are meaningful only for the most recent data.
+
+=== A real-life example
+
+The following Metrics example was produced suing the following Configuration. I explicitly set the MetricsFactory option to use the CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY, which uses the Codahale UniformReservoir.
+
+[source,xml]
+----
+<data.source.minPoolSize>0</data.source.minPoolSize>
+<data.source.maxPoolSize>1</data.source.maxPoolSize>
+<data.source.maxIdleTime>60</data.source.maxIdleTime>
+<data.source.acquisitionTimeout>1</data.source.acquisitionTimeout>
+<data.source.shareTransactionConnections>true</data.source.shareTransactionConnections>
+----
+
+[source,java]
+----
+@Bean(initMethod = "init", destroyMethod = "close")
+public PoolingDataSource poolingDataSource() {
+	PoolingDataSource poolingDataSource = new PoolingDataSource();
+	poolingDataSource.setClassName(dataSourceClassName.getName());
+	poolingDataSource.setUniqueName(dataSourceUniqueName);
+	poolingDataSource.setMinPoolSize(dataSourceMinPoolSize);
+	poolingDataSource.setMaxPoolSize(dataSourceMaxPoolSize);
+	poolingDataSource.setMaxIdleTime(dataSourceMaxIdleTime);
+	poolingDataSource.setAcquisitionTimeout(dataSourceAcquisitionTimeout);
+	poolingDataSource.setShareTransactionConnections(shareTransactionConnections);
+	poolingDataSource.setDriverProperties(dataSourceDriverPropertiesMap.get(dataSourceType));
+	return poolingDataSource;
+}
+
+@Bean
+public Configuration<PoolingDataSource> configuration() {
+	return new Configuration.Builder<PoolingDataSource>(
+			DataSourceConfiguration.class.getSimpleName(),
+			poolingDataSource(),
+			BitronixPoolAdapter.FACTORY
+	)
+	.setMetricsFactory(CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY)
+	.build();
+}
+
+@Bean(initMethod = "start", destroyMethod = "stop")
+public FlexyPoolDataSource dtfDataSource() {
+	Configuration<PoolingDataSource> configuration = configuration();
+	return new FlexyPoolDataSource<PoolingDataSource>(configuration,
+			new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+			new RetryConnectionAcquiringStrategy.Factory(2)
+	);
+}
+----
+
