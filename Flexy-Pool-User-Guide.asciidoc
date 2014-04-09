@@ -19,19 +19,38 @@ A full Configuration would look like this:
 
 [source,java]
 ----
-@Bean
-public Configuration<ComboPooledDataSource> configuration() {
-	return new Configuration.Builder<ComboPooledDataSource>(
-			uniqueId,
-			poolingDataSource,
-			C3P0PoolAdapter.FACTORY
-	)
-	.setMetricsFactory(CodahaleMetrics.INSTANCE)
-	.setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
-	.setJmxEnabled(true)
-	.setMetricLogReporterPeriod(5)
-	.build();
-} 
+@org.springframework.context.annotation.Configuration
+public class FlexyPoolConfiguration {
+
+    @Autowired
+    private ComboPooledDataSource poolingDataSource;
+
+    @Value("${flexy.pool.uniqueId}")
+    private String uniqueId;
+
+    @Bean
+    public Configuration<ComboPooledDataSource> configuration() {
+        return new Configuration.Builder<ComboPooledDataSource>(
+                uniqueId,
+                poolingDataSource,
+                C3P0PoolAdapter.FACTORY
+        )
+        .setMetricsFactory(CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY)
+        .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
+        .setJmxEnabled(true)
+        .setMetricLogReporterPeriod(5)
+        .build();
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<ComboPooledDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<ComboPooledDataSource>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+                new RetryConnectionAcquiringStrategy.Factory(2)
+        );
+    }
+}
 ----
 
 [cols="5*", options="header"] 
@@ -63,7 +82,7 @@ public Configuration<ComboPooledDataSource> configuration() {
 |metricsFactory
 |Supplied through Configuration.Builder setMetricsFactory
 |true
-|CodahaleMetrics.INSTANCE
+|CodahaleMetrics.FACTORY
 |The metrics factory allows to customize the metrics implementation. A http://metrics.codahale.com/[Coda Hale] implementation is being supplied
 
 |connectionProxyFactory
