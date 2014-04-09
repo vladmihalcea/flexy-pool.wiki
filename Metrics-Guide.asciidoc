@@ -68,3 +68,8 @@ public FlexyPoolDataSource dtfDataSource() {
 }
 ----
 
+This is how the metrics look like when connecting http://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html[JConsole] to our currently running application.
+
+
+
+
