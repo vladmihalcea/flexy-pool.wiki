@@ -1,4 +1,4 @@
-== Introduction
+== Metrics
 
 Flexy Pool records the following metrics
 
@@ -11,15 +11,36 @@ Flexy Pool records the following metrics
 |concurrentConnectionCount
 |Histogram
 |A histogram of the number of concurrent connections. This indicates how many connections are being used at once. 
+
+|connectionAcquireMillis
+|Timer
+|A time histogram for the target data source connection acquire interval. 
+
+|connectionLeaseMillis
+|Timer
+|A time histogram for the connection lease time. The lease time is the duration between the moment a connection is acquired and when it gets released.
+
+|maxPoolSizeHistogram
+|Histogram
+|A histogram of the target pool size. The pool size might change if the IncrementPoolOnTimeoutConnectionAcquiringStrategy is being used. 
+
+|overallConnectionAcquireMillis
+|Timer
+|A time histogram for the total connection acquire interval. This is the connectionAcquireMillis plus the time spent by the connection acquire strategies.
+
+|retryAttemptsHistogram
+|Histogram
+|A histogram of theretry attempts number. This is incremented by the RetryConnectionAcquiringStrategy. 
+
 |===
 
 Plexy Pool defaults to http://metrics.codahale.com/manual/core[Codahale] when dealing with Metrics, but you are free to supply your own MetricsFactory implementation, if that's suits you better.
 
-== Codahale Metrics
+=== Codahale Metrics
 
 Make sure you read the Codahale manual first, especially the Reservoir section as it greatly influences the Metrics results. 
 
-=== Codahale Reservoirs
+==== Codahale Reservoirs
 
 Basically there are four reservoir options:
 
@@ -31,7 +52,7 @@ Basically there are four reservoir options:
 
 * http://metrics.codahale.com/manual/core/#sliding-time-window-reservoirs[Sliding Time Window Reservoir] only considers *the last N seconds of data entries*, so the metrics are meaningful only for the most recent data.
 
-=== A real-life example
+==== A real-life example
 
 The following Metrics example was produced suing the following Configuration. I explicitly set the MetricsFactory option to use the CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY, which uses the Codahale UniformReservoir.
 
@@ -83,6 +104,26 @@ public FlexyPoolDataSource dtfDataSource() {
 
 This is how the metrics look like when connecting http://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html[JConsole] to our currently running application.
 
+===== concurrentConnectionCount
 
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png[concurrentConnectionCount]
 
+===== connectionAcquireMillis
 
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionAcquireMillis.png[connectionAcquireMillis]
+
+===== connectionLeaseMillis
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionLeaseMillis.png[connectionLeaseMillis]
+
+===== maxPoolSizeHistogram
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/maxPoolSizeHistogram.png[maxPoolSizeHistogram]
+
+===== overallConnectionAcquireMillis
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallConnectionAcquireMillis.png[overallConnectionAcquireMillis]
+
+===== retryAttemptsHistogram
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/retryAttemptsHistogram.png[retryAttemptsHistogram]
