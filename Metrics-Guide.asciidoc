@@ -104,17 +104,29 @@ public FlexyPoolDataSource dtfDataSource() {
 
 This is how the metrics look like when connecting http://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html[JConsole] to our currently running application.
 
-. concurrentConnectionCount[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png]
+. concurrentConnectionCount
 
-. connectionAcquireMillis[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png[concurrentConnectionCount]
 
-. connectionLeaseMillis[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionLeaseMillis.png]
+. connectionAcquireMillis
 
-. maxPoolSizeHistogram[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/maxPoolSizeHistogram.png]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionAcquireMillis.png[connectionAcquireMillis]
 
-. overallConnectionAcquireMillis[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallConnectionAcquireMillis.png]
+. connectionLeaseMillis
 
-. retryAttemptsHistogram[https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallConnectionAcquireMillis.png]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionLeaseMillis.png[connectionLeaseMillis]
+
+. maxPoolSizeHistogram
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/maxPoolSizeHistogram.png[maxPoolSizeHistogram]
+
+. overallConnectionAcquireMillis
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallConnectionAcquireMillis.png[overallConnectionAcquireMillis]
+
+. retryAttemptsHistogram
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/retryAttemptsHistogram.png[retryAttemptsHistogram]
 
 
 
