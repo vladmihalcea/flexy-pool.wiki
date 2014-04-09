@@ -1,5 +1,18 @@
 == Introduction
 
+Flexy Pool records the following metrics
+
+[cols="3*", options="header"] 
+|===
+|Name
+|Type
+|Description
+
+|concurrentConnectionCount
+|Histogram
+|A histogram of the number of concurrent connections. This indicates how many connections are being used at once. 
+|===
+
 Plexy Pool defaults to http://metrics.codahale.com/manual/core[Codahale] when dealing with Metrics, but you are free to supply your own MetricsFactory implementation, if that's suits you better.
 
 == Codahale Metrics
