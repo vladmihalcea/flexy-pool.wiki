@@ -30,9 +30,5 @@ This is very handy since most connection pools offer a limited set of dynamic co
 
 == Documentation 
 
-https://github.com/vladmihalcea/flexy-pool/wiki/Flexy-Pool-User-Guide[Flexy Pool User Guide]
-
-== 1.0 Release TODO list
-
-* explain jmx metrics
-* add real-life case study
+. https://github.com/vladmihalcea/flexy-pool/wiki/Installation-Guide[Installation Guide]
+. https://github.com/vladmihalcea/flexy-pool/wiki/User-Guide[User Guide]
