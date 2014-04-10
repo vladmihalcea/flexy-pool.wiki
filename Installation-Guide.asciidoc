@@ -13,7 +13,7 @@ Depending on your current project connection pool choice you need to follow one 
 
 ==== Configuration
 
-Each Flexy Pool instance requires a certain Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance.
+Each Flexy Pool instance requires a data source specific Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance. You'll have to rename your target Data Source (e.g from *dataSource* to *poolingDataSource*), as the Flexy Pool Data Source will impersonate the actual Data Source.
 
 A full Configuration would look like this:
 
