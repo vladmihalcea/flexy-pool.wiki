@@ -1,8 +1,11 @@
 === Current Release version
 
-Make sure you add this to your pom.xml
+Make sure you add this to your *pom.xml*
 
+[source,xml]
+----
 <flexy-pool.version>1.0</flexy-pool.version>
+----
 
 === Connection Pool Settings
 
