@@ -5,7 +5,7 @@
 [source,xml]
 ----
 <dependency>
-	<groupId>com.vladmihalcea</groupId>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
 	<artifactId>flexy-bonecp</artifactId>
 	<version>${flexy-pool.version}</version>
 </dependency>
