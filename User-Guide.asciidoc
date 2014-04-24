@@ -10,7 +10,11 @@ Flexy Pool records the following metrics
 
 |concurrentConnectionCount
 |Histogram
-|A histogram of the number of concurrent connections. This indicates how many connections are being used at once. 
+|A histogram of the number of concurrent connections. This indicates how many connections are being used at once.
+
+|concurrentConnectionRequestCount
+|Histogram
+|A histogram of the number of concurrent connection requests. This indicates how many connection are being requested at once. 
 
 |connectionAcquireMillis
 |Timer
@@ -27,6 +31,10 @@ Flexy Pool records the following metrics
 |overallConnectionAcquireMillis
 |Timer
 |A time histogram for the total connection acquire interval. This is the connectionAcquireMillis plus the time spent by the connection acquire strategies.
+
+|overflowPoolSizeHistogram
+|Histogram
+|A histogram of the pool size overflowing. The pool size might overflow if the IncrementPoolOnTimeoutConnectionAcquiringStrategy is being used. 
 
 |retryAttemptsHistogram
 |Histogram
@@ -108,6 +116,10 @@ This is how the metrics look like when connecting http://docs.oracle.com/javase/
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png[concurrentConnectionCount]
 
+===== concurrentConnectionRequestCount
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionRequestCount.png[concurrentConnectionRequestCount]
+
 ===== connectionAcquireMillis
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/connectionAcquireMillis.png[connectionAcquireMillis]
@@ -123,6 +135,10 @@ image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/
 ===== overallConnectionAcquireMillis
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallConnectionAcquireMillis.png[overallConnectionAcquireMillis]
+
+===== overflowPoolSizeHistogram
+
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overflowPoolSizeHistogram.png[overflowPoolSizeHistogram]
 
 ===== retryAttemptsHistogram
 
