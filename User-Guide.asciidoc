@@ -38,7 +38,7 @@ Flexy Pool records the following metrics
 
 |retryAttemptsHistogram
 |Histogram
-|A histogram of theretry attempts number. This is incremented by the RetryConnectionAcquiringStrategy. 
+|A histogram of the retry attempts number. This is incremented by the RetryConnectionAcquiringStrategy. 
 
 |===
 
