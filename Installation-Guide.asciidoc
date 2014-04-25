@@ -165,6 +165,8 @@ This strategy will increment the target connection pool maximum size on connecti
 
 The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquire timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
 
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/architecture/OverFlowPoolSize.gif[OverFlowPoolSize]
+
 It's safe to set the target connection pool acquiring timeout interval to a value that's appropriate for your application wait expectations. You might also set the connection expiring interval to free up unused connections, releasing them when they are no longer required.
 
 A DBCP example setting the *initial* maximum size and the acquiring timeout interval.
