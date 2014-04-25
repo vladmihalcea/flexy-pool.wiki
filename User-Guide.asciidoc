@@ -22,7 +22,7 @@ Flexy Pool records the following metrics
 
 |connectionLeaseMillis
 |Timer
-|A time histogram for the connection lease time. The lease time is the duration between the moment a connection is acquired and when it gets released.
+|A time histogram for the connection lease time. The lease time is the duration between the moment a connection is acquired and the time it gets released.
 
 |maxPoolSizeHistogram
 |Histogram
