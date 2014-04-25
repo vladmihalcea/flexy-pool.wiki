@@ -144,7 +144,7 @@ public FlexyPoolDataSource dataSource() {
 
 ==== Strategies
 
-A Strategy is connection acquiring safety mechanisms, a resort that's called when a connection is not successfully fetched from the target Connection Pool. You can define your own Strategies, since this is a trivial job to do.
+A Strategy is a connection acquiring safety mechanisms, a resort that's called when a connection is not successfully fetched from the target Connection Pool. You can define your own Strategies, since this is a trivial job to do.
 
 Flexy Pool comes with the following default strategies
 
