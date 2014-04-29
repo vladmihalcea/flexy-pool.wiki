@@ -47,7 +47,7 @@ public class FlexyPoolConfiguration {
         .setMetricsFactory(CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY)
         .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
         .setJmxEnabled(true)
-        .setMetricLogReporterPeriod(5)//(will be changed to millis in 1.0.2)
+        .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
         .build();
     }
 
@@ -106,10 +106,10 @@ public class FlexyPoolConfiguration {
 |true
 |Specifies if the jmx service is enabled
 
-|metricLogReporterPeriod (will be changed to millis in 1.0.2)
-|Supplied through Configuration.Builder setMetricLogReporterPeriod
+|metricLogReporterMillis
+|Supplied through Configuration.Builder setMetricLogReporterMillis
 |true
-|5
+|TimeUnit.MINUTES.toMillis(5)
 |Specifies the metrics log reported interval
 |===
 
