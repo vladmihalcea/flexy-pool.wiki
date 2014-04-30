@@ -197,3 +197,138 @@ This strategy is useful for those connection pools lacking a connection acquirin
 |false
 |This is the maximum number of retries attempts before giving up
 |===
+
+==== Customized Metrics
+
+An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct Flexy Pool to use a different reporting mechanism than the default ones. 
+
+You may wish to customize different Reservoirs for specific Metrics or to use a CSV reporter and this is how you can do it:
+
+[source,java]
+----
+@org.springframework.context.annotation.Configuration
+public class DataSourceConfiguration {
+
+    public static final String DRIVER_PROPERTIES_TEMPLATE = "%sDriverProperties";
+
+    @Value("${data.source.type}")
+    private String dataSourceType;
+
+    @Value("${data.source.className}")
+    private Class<?> dataSourceClassName;
+
+    @Value("${data.source.uniqueName}")
+    private String dataSourceUniqueName;
+
+    @Value("${data.source.minPoolSize}")
+    private int dataSourceMinPoolSize;
+
+    @Value("${data.source.maxPoolSize}")
+    private int dataSourceMaxPoolSize;
+
+    @Value("${data.source.maxIdleTime}")
+    private int dataSourceMaxIdleTime;
+
+    @Value("${data.source.acquisitionTimeout}")
+    private int dataSourceAcquisitionTimeout;
+
+    @Value("${data.source.shareTransactionConnections}")
+    private boolean shareTransactionConnections;
+
+    @Value("${data.source.maxOverflow}")
+    private int dataSourceMaxOverflow;
+
+    @Value("${data.source.retryAttempts}")
+    private int dataSourceRetryAttempts;
+
+    @Value("${jdbc.url}")
+    private String dataSourceUrl;
+
+    @Value("${jdbc.username}")
+    private String dataSourceUsername;
+
+    @Value("${jdbc.password}")
+    private String dataSourcePassword;
+
+    @Value("${app.home}")
+    private String applicationHome;
+
+    private Map<String, Properties> dataSourceDriverPropertiesMap;
+
+    public DataSourceConfiguration(Map<String, Properties> dataSourceDriverPropertiesMap) {
+        this.dataSourceDriverPropertiesMap = dataSourceDriverPropertiesMap;
+    }
+
+    @Bean(initMethod = "init", destroyMethod = "close")
+    public PoolingDataSource poolingDataSource() {
+        PoolingDataSource poolingDataSource = new PoolingDataSource();
+        poolingDataSource.setClassName(dataSourceClassName.getName());
+        poolingDataSource.setUniqueName(dataSourceUniqueName);
+        poolingDataSource.setMinPoolSize(dataSourceMinPoolSize);
+        poolingDataSource.setMaxPoolSize(dataSourceMaxPoolSize);
+        poolingDataSource.setMaxIdleTime(dataSourceMaxIdleTime);
+        poolingDataSource.setAcquisitionTimeout(dataSourceAcquisitionTimeout);
+        poolingDataSource.setShareTransactionConnections(shareTransactionConnections);
+        poolingDataSource.setDriverProperties(dataSourceDriverPropertiesMap.get(dataSourceType));
+        return poolingDataSource;
+    }
+
+    @Bean
+    public Configuration<PoolingDataSource> configuration() {
+        return new Configuration.Builder<PoolingDataSource>(
+                DataSourceConfiguration.class.getSimpleName(),
+                poolingDataSource(),
+                BitronixPoolAdapter.FACTORY
+        )
+        .setMetricsFactory(new MetricsFactory() {
+            @Override
+            public Metrics newInstance(ConfigurationProperties configurationProperties) {
+                return new CodahaleMetrics(configurationProperties, new ReservoirFactory() {
+                    @Override
+                    public Reservoir newInstance(Class<? extends Metric> metricClass, String metricName) {
+                        if(Timer.class.isAssignableFrom(metricClass)) {
+                            return new ExponentiallyDecayingReservoir(1028 * 8, 0.015);
+                        } else if(FlexyPoolDataSource.CONCURRENT_CONNECTION_COUNT.equals(metricName) ||
+                                FlexyPoolDataSource.CONCURRENT_CONNECTION_REQUEST_COUNT.equals(metricName)) {
+                            return new ExponentiallyDecayingReservoir(1028 * 16, 0.015);
+                        }
+                        return new ExponentiallyDecayingReservoir();
+                    }
+                }, new MetricsLifeCycleCallback() {
+
+                    private CsvReporter csvReporter;
+
+                    @Override
+                    public MetricsLifeCycleCallback init(ConfigurationProperties configurationProperties, MetricRegistry metricRegistry) {
+                        File metricsFolder = new File(applicationHome, "metrics");
+                        metricsFolder.mkdirs();
+                        csvReporter = CsvReporter.forRegistry(metricRegistry)
+                                .build(metricsFolder);
+                        return this;
+                    }
+
+                    @Override
+                    public void start() {
+                        csvReporter.start(15, TimeUnit.SECONDS);
+                    }
+
+                    @Override
+                    public void stop() {
+                        csvReporter.stop();
+                    }
+                });
+            }
+        })
+        .build();
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<PoolingDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<PoolingDataSource>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow),
+                new RetryConnectionAcquiringStrategy.Factory(dataSourceRetryAttempts)
+        );
+    }
+}
+----
