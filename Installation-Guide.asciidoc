@@ -4,7 +4,7 @@ Make sure you add this to your *pom.xml*
 
 [source,xml]
 ----
-<flexy-pool.version>1.0.3</flexy-pool.version>
+<flexy-pool.version>1.0.4</flexy-pool.version>
 ----
 
 === Connection Pool Settings
@@ -286,8 +286,8 @@ public class DataSourceConfiguration {
                     public Reservoir newInstance(Class<? extends Metric> metricClass, String metricName) {
                         if(Timer.class.isAssignableFrom(metricClass)) {
                             return new ExponentiallyDecayingReservoir(1028 * 8, 0.015);
-                        } else if(FlexyPoolDataSource.CONCURRENT_CONNECTION_COUNT_HISTOGRAM.equals(metricName) ||
-                                FlexyPoolDataSource.CONCURRENT_CONNECTION_REQUEST_COUNT_HISTOGRAM.equals(metricName)) {
+                        } else if(FlexyPoolDataSource.CONCURRENT_CONNECTIONS_HISTOGRAM.equals(metricName) ||
+                                FlexyPoolDataSource.CONCURRENT_CONNECTION_REQUESTS_HISTOGRAM.equals(metricName)) {
                             return new ExponentiallyDecayingReservoir(1028 * 16, 0.015);
                         }
                         return new ExponentiallyDecayingReservoir();
