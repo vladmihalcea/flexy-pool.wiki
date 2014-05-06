@@ -105,11 +105,11 @@ This is how the metrics look like when connecting http://docs.oracle.com/javase/
 
 ===== concurrentConnectionCountHistogram
 
-image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png[concurrentConnectionCount]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCountHistogram.png[concurrentConnectionCountHistogram]
 
 ===== concurrentConnectionRequestCountHistogram
 
-image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionRequestCount.png[concurrentConnectionRequestCount]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionRequestCountHistogram.png[concurrentConnectionRequestCountHistogram]
 
 ===== connectionAcquireMillis
 
