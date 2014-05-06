@@ -2,7 +2,7 @@
 
 Flexy Pool records the following metrics
 
-[cols="2*", options="header"] 
+[cols="2*", options="header", width="75%"] 
 |===
 |Name
 |Description
