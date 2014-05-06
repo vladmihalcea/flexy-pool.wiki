@@ -7,10 +7,10 @@ Flexy Pool records the following metrics
 |Name
 |Description
 
-|concurrentConnectionCountHistogram
+|concurrentConnectionsHistogram
 |A histogram of the number of concurrent connections. This indicates how many connections are being used at once.
 
-|concurrentConnectionRequestCountHistogram
+|concurrentConnectionRequestsHistogram
 |A histogram of the number of concurrent connection requests. This indicates how many connection are being requested at once. 
 
 |connectionAcquireMillis
