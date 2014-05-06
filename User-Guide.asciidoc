@@ -8,11 +8,11 @@ Flexy Pool records the following metrics
 |Type
 |Description
 
-|concurrentConnectionCount
+|concurrentConnectionCountHistogram
 |Histogram
 |A histogram of the number of concurrent connections. This indicates how many connections are being used at once.
 
-|concurrentConnectionRequestCount
+|concurrentConnectionRequestCountHistogram
 |Histogram
 |A histogram of the number of concurrent connection requests. This indicates how many connection are being requested at once. 
 
@@ -112,11 +112,11 @@ public FlexyPoolDataSource dtfDataSource() {
 
 This is how the metrics look like when connecting http://docs.oracle.com/javase/6/docs/technotes/guides/management/jconsole.html[JConsole] to our currently running application.
 
-===== concurrentConnectionCount
+===== concurrentConnectionCountHistogram
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionCount.png[concurrentConnectionCount]
 
-===== concurrentConnectionRequestCount
+===== concurrentConnectionRequestCountHistogram
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/concurrentConnectionRequestCount.png[concurrentConnectionRequestCount]
 
