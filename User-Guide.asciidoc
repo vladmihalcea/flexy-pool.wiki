@@ -5,39 +5,30 @@ Flexy Pool records the following metrics
 [cols="3*", options="header"] 
 |===
 |Name
-|Type
 |Description
 
 |concurrentConnectionCountHistogram
-|Histogram
 |A histogram of the number of concurrent connections. This indicates how many connections are being used at once.
 
 |concurrentConnectionRequestCountHistogram
-|Histogram
 |A histogram of the number of concurrent connection requests. This indicates how many connection are being requested at once. 
 
 |connectionAcquireMillis
-|Timer
 |A time histogram for the target data source connection acquire interval. 
 
 |connectionLeaseMillis
-|Timer
 |A time histogram for the connection lease time. The lease time is the duration between the moment a connection is acquired and the time it gets released.
 
 |maxPoolSizeHistogram
-|Histogram
 |A histogram of the target pool size. The pool size might change if the IncrementPoolOnTimeoutConnectionAcquiringStrategy is being used. 
 
 |overallConnectionAcquireMillis
-|Timer
 |A time histogram for the total connection acquire interval. This is the connectionAcquireMillis plus the time spent by the connection acquire strategies.
 
 |overflowPoolSizeHistogram
-|Histogram
 |A histogram of the pool size overflowing. The pool size might overflow if the IncrementPoolOnTimeoutConnectionAcquiringStrategy is being used. 
 
 |retryAttemptsHistogram
-|Histogram
 |A histogram of the retry attempts number. This is incremented by the RetryConnectionAcquiringStrategy. 
 
 |===
