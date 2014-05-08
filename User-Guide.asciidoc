@@ -1,6 +1,6 @@
 == Metrics
 
-Flexy Pool records the following metrics
+FlexyPool records the following metrics
 
 [cols="2*", options="header"] 
 |===
@@ -45,7 +45,7 @@ Basically there are four reservoir options:
 
 * http://metrics.codahale.com/manual/core/#uniform-reservoirs[Uniform Reservoir] is useful when you are interested in all the data that was ever produced as opposed to a time window data snapshot.
 
-* http://metrics.codahale.com/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and Flexy Pool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
+* http://metrics.codahale.com/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and FlexyPool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
 
 * http://metrics.codahale.com/manual/core/#sliding-window-reservoirs[Sliding Window Reservoir] only considers *the last N data entries*, so the metrics are meaningful only for the most recent data.
 
