@@ -234,6 +234,9 @@ public class DataSourceConfiguration {
     @Value("${data.source.acquisitionTimeout}")
     private int dataSourceAcquisitionTimeout;
 
+    @Value("${data.source.connectionAcquireTimeoutMillis}")
+    private int dataSourceConnectionAcquireTimeoutMillis;
+
     @Value("${data.source.shareTransactionConnections}")
     private boolean shareTransactionConnections;
 
@@ -325,10 +328,11 @@ public class DataSourceConfiguration {
     }
 
     @Bean(initMethod = "start", destroyMethod = "stop")
-    public FlexyPoolDataSource dataSource() {
+    public FlexyPoolDataSource dtfDataSource() {
         Configuration<PoolingDataSource> configuration = configuration();
         return new FlexyPoolDataSource<PoolingDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow),
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow,
+                        dataSourceConnectionAcquireTimeoutMillis),
                 new RetryConnectionAcquiringStrategy.Factory(dataSourceRetryAttempts)
         );
     }
