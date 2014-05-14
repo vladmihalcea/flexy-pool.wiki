@@ -161,7 +161,6 @@ This strategy will increment the target connection pool maximum size on connecti
 |maxOverflowPoolSize
 |false
 |This is the maximum limit a target connection pool can stretch to
-|===
 
 |timeoutMillis
 |true
