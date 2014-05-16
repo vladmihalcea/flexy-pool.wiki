@@ -164,7 +164,7 @@ This strategy will increment the target connection pool maximum size on connecti
 
 |timeoutMillis
 |true
-|If the connection acquiring time takes more than this value a pool size increment is attempted
+|If the connection acquiring time takes more than this value a pool size increment is attempted. If this value is not supplied, the target pool timeout will be used instead, so that when the target pool throws a timeout exception the pool size increment is attempted.
 |===
 
 The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquire timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
