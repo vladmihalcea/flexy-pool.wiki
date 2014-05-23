@@ -4,7 +4,7 @@ Make sure you add this to your *pom.xml*
 
 [source,xml]
 ----
-<flexy-pool.version>1.0.7</flexy-pool.version>
+<flexy-pool.version>1.1.0</flexy-pool.version>
 ----
 
 === Connection Pool Settings
