@@ -19,6 +19,7 @@ image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/arch
 ** http://www.mchange.com/projects/c3p0/[C3P0]
 ** http://jolbox.com/[BoneCP]
 ** http://brettwooldridge.github.io/HikariCP/[HikariCP]
+** http://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.html[Tomcat CP]
 * statistics support
 ** concurrent connections histogram
 ** concurrent connection requests histogram
