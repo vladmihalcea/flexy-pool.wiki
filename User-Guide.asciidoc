@@ -33,9 +33,9 @@ FlexyPool records the following metrics
 
 |===
 
-Plexy Pool defaults to http://metrics.codahale.com/manual/core[Codahale] when dealing with Metrics, but you are free to supply your own MetricsFactory implementation, if that's suits you better.
+Flexy Pool defaults to https://dropwizard.github.io/metrics[Dropwizard Metrics] when dealing with Metrics, but you are free to supply your own MetricsFactory implementation, if that's suits you better.
 
-=== Codahale Metrics
+=== Dropwizard (a.k.a Codahale) Metrics
 
 Make sure you read the Codahale manual first, especially the Reservoir section as it greatly influences the Metrics results. 
 
@@ -43,13 +43,13 @@ Make sure you read the Codahale manual first, especially the Reservoir section a
 
 Basically there are four reservoir options:
 
-* http://metrics.codahale.com/manual/core/#uniform-reservoirs[Uniform Reservoir] is useful when you are interested in all the data that was ever produced as opposed to a time window data snapshot.
+* https://dropwizard.github.io/metrics/3.1.0/manual/core/#uniform-reservoirs[Uniform Reservoir] is useful when you are interested in all the data that was ever produced as opposed to a time window data snapshot.
 
-* http://metrics.codahale.com/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and FlexyPool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
+* https://dropwizard.github.io/metrics/3.1.0/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and FlexyPool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
 
-* http://metrics.codahale.com/manual/core/#sliding-window-reservoirs[Sliding Window Reservoir] only considers *the last N data entries*, so the metrics are meaningful only for the most recent data.
+* https://dropwizard.github.io/metrics/3.1.0/manual/core/#sliding-window-reservoirs[Sliding Window Reservoir] only considers *the last N data entries*, so the metrics are meaningful only for the most recent data.
 
-* http://metrics.codahale.com/manual/core/#sliding-time-window-reservoirs[Sliding Time Window Reservoir] only considers *the last N seconds of data entries*, so the metrics are meaningful only for the most recent data.
+* https://dropwizard.github.io/metrics/3.1.0/manual/core/#sliding-time-window-reservoirs[Sliding Time Window Reservoir] only considers *the last N seconds of data entries*, so the metrics are meaningful only for the most recent data.
 
 ==== A real-life example
 
