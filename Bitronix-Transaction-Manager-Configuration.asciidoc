@@ -1,4 +1,4 @@
-== http://docs.codehaus.org/display/BTM/Home[Bitronix Transaction Manager]
+== https://github.com/bitronix/btm[Bitronix Transaction Manager]
 
 === Maven dependency
 
