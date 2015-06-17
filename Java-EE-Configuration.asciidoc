@@ -15,4 +15,40 @@ In a Java EE environment, the DataSource is managed/provided by the Application 
 
 === Hibernate DataSource proxy
 
+If you are using Hibernate, you can substitute the JPA configured DataSource (e.g. defined in persistence.xml) with FlexyPoolDataSource by adding the following +hibernate.connection.provider_class+ property to your existing JPA configuration:
+
+[source,xml]
+----
+<persistence version="2.0"
+             xmlns="http://java.sun.com/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+    <persistence-unit name="persistenceUnit" transaction-type="JTA">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <jta-data-source>java:/comp/env/jdbc/hsqldb</jta-data-source>        
+
+        <properties>
+            <property name="hibernate.archive.autodetection"
+                      value="class, hbm"/>
+
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.HSQLDialect"/>
+
+            <property name="hibernate.transaction.jta.platform"
+                      value="org.hibernate.service.jta.platform.internal.BitronixJtaPlatform"/>
+
+            <property name="hibernate.hbm2ddl.auto"
+                      value="update"/>
+
+            <property name="hibernate.connection.provider_class"
+                      value="com.vladmihalcea.flexypool.adaptor.FlexyPoolHibernateConnectionProvider"/>
+
+        </properties>
+    </persistence-unit>
+</persistence>
+----
+
+When Hibernate bootstraps, the +FlexyPoolHibernateConnectionProvider+ will take the existing DataSource and decorate it with the FlexyPoolDataSource proxy.
+
 http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html
