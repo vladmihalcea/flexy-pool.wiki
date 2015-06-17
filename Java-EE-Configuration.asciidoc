@@ -11,7 +11,7 @@
 </dependency>
 ----
 
-In a *Java EE* environment, the +DataSource+ is managed/provided by the Application Server through a *JNDI* lookup. Each Application server has a specific way of setting up a +DataSource+ and the actual implementation doesn't allow adjusting the pool size dynamically. In most *Java EE* applications, *FlexyPool* can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
+In a _Java EE_ environment, the +DataSource+ is managed/provided by the Application Server through a *JNDI* lookup. Each Application server has a specific way of setting up a +DataSource+ and the actual implementation doesn't allow adjusting the pool size dynamically. In most *Java EE* applications, *FlexyPool* can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
 
 Because we operate in a managed environment, we can no longer configure the +DataSource+ programatically, so we need to use the declarative configuration support.
 
