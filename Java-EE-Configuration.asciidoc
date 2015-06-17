@@ -11,7 +11,7 @@
 </dependency>
 ----
 
-In a _Java EE_ environment, the +DataSource+ is managed/provided by the Application Server through a *JNDI* lookup. Each Application server has a specific way of setting up a +DataSource+ and the actual implementation doesn't allow adjusting the pool size dynamically. In most *Java EE* applications, *FlexyPool* can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
+In a *Java EE* environment, the +DataSource+ is managed/provided by the Application Server through a *JNDI* lookup. Each Application server has a specific way of setting up a +DataSource+ and the actual implementation doesn't allow adjusting the pool size dynamically. In most *Java EE* applications, *FlexyPool* can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
 
 Because we operate in a managed environment, we can no longer configure the +DataSource+ programatically, so we need to use the declarative configuration support.
 
@@ -90,7 +90,7 @@ The properties file may contain the following configuration options:
 
 === Hibernate Connection Provider
 
-If you are using Hibernate, you can substitute the JPA configured +DataSource+ (e.g. defined in persistence.xml) with +FlexyPoolDataSource+ by adding the following +hibernate.connection.provider_class+ property to your existing JPA configuration:
+If you are using *Hibernate*, you can substitute the *JPA* configured +DataSource+ (e.g. defined in persistence.xml) with +FlexyPoolDataSource+ by adding the following +hibernate.connection.provider_class+ property to your existing *JPA* configuration:
 
 [source,xml]
 ----
@@ -128,7 +128,7 @@ When *Hibernate* bootstraps, the +FlexyPoolHibernateConnectionProvider+ will tak
 
 === Instantiating the actual DataSource at runtime
 
-We can instantiate the actual DataSource when FlexyPool is initialized. For example, if we use the following properties:
+We can instantiate the actual +DataSource+ when *FlexyPool* is initialized. For example, if we use the following properties:
 
 [source,text]
 ----
@@ -163,7 +163,7 @@ public class FlexyPoolDataSourceConfiguration {
 }
 ----
 
-The +persistence.xml+ uses the FlexyPoolDataSource JNDI lcoation:
+The +persistence.xml+ uses the +FlexyPoolDataSource+ *JNDI* location:
 
 [source,xml]
 ----
@@ -193,11 +193,11 @@ The +persistence.xml+ uses the FlexyPoolDataSource JNDI lcoation:
 </persistence>
 ----
 
-The +FlexyPoolDataSource+ is instantiated using the currently available configuration file and it's made available through JNDI.
+The +FlexyPoolDataSource+ is instantiated using the currently available configuration file and it's made available through *JNDI*.
 
 === Locating the actual DataSource from JNDI
 
-The actual +DataSource+ might be already available in JNDI (e.g. java:global/jdbc/default).
+The actual +DataSource+ might be already available in *JNDI* (e.g. +java:global/jdbc/default+).
 
 The +persistence.xml+ is configured like this:
 
@@ -229,7 +229,7 @@ The +persistence.xml+ is configured like this:
 </persistence>
 ----
 
-We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/flexypool+ JNDI name:
+We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/flexypool+ *JNDI* name:
 
 @DataSourceDefinition(
         name = "java:global/jdbc/flexypool",
@@ -238,7 +238,7 @@ We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/fl
 public class FlexyPoolDataSourceConfiguration {
 }
 
-And we need to instruct FlexyPool to locate the actual +DataSource+ from JNDI:
+And we need to instruct *FlexyPool* to locate the actual +DataSource+ from *JNDI*:
 
 [source,text]
 ----
