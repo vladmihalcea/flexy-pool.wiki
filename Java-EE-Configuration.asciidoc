@@ -231,12 +231,15 @@ The +persistence.xml+ is configured like this:
 
 We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/flexypool+ *JNDI* name:
 
+[source,java]
+----
 @DataSourceDefinition(
         name = "java:global/jdbc/flexypool",
         className = "com.vladmihalcea.flexypool.FlexyPoolDataSource")
 @Stateless
 public class FlexyPoolDataSourceConfiguration {
 }
+----
 
 And we need to instruct *FlexyPool* to locate the actual +DataSource+ from *JNDI*:
 
