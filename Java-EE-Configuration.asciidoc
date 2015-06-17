@@ -25,6 +25,69 @@ By default, *FlexyPool* looks for the +flexy-pool.properties+ file in the curren
 
 The properties file may contain the following configuration options:
 
+[cols="4*", options="header"] 
+|===
+|Parameter name
+|Optional
+|Default value
+|Description
+
+|flexy.pool.data.source.unique.name
+|false
+|N/A
+|Each FlexyPool instance requires a unique name so that JMX domains won't clash
+
+|flexy.pool.data.source.jndi.name
+|true
+|N/A
+|The JNDI DataSource location
+
+|flexy.pool.data.source.jndi.lazy.lookup
+|true
+|false
+|Whether to lookup the DataSource lazily (useful when the target DataSource is not available when the FlexyPoolDataSource is instantiated)
+
+|flexy.pool.data.source.class.name
+|true
+|N/A
+|The DataSource can be instantiated at Runtime using this Class name
+
+|flexy.pool.data.source.property.*
+|true
+|N/A
+|If the DataSource is instantiated at Runtime, each flexy.pool.data.source.property.${java-bean-property} will set the java-bean-property of the newly instantiated DataSource (e.g. flexy.pool.data.source.property.user=sa)
+
+|flexy.pool.adapter.factory
+|true
+|DataSourcePoolAdapter.FACTORY
+|Specifies the PoolAdaptorFactory, in case the DataSource supports dynamic sizing. By default it uses the generic DataSourcePoolAdapter which doesn't support auto-scaling
+
+|flexy.pool.metrics.factory
+|true
+|CodahaleMetrics.FACTORY
+|Specifies the MetricsFactory used for creating Metrics
+
+|flexy.pool.metrics.reporter.log.millis
+|true
+|TimeUnit.MINUTES.toMillis(5)
+|Specifies the metrics log reported interval
+
+|flexy.pool.metrics.reporter.jmx.enable
+|true
+|true
+|Specifies if the jmx reporting should be enabled
+
+|flexy.pool.metrics.reporter.jmx.auto.start
+|true
+|false
+|Specifies if the jmx service should be auto-started (set this to true in Java EE environments)
+
+|flexy.pool.strategies.factory.resolver
+|true
+|N/A
+|Specifies a ConnectionAcquiringStrategyFactoryResolver class to be used for obtaining a list of ConnectionAcquiringStrategyFactory objects. This should be set only if the PoolAdaptor supports accessing the DataSource pool size.
+|===
+
 === Hibernate Connection Provider
 
 If you are using Hibernate, you can substitute the JPA configured +DataSource+ (e.g. defined in persistence.xml) with +FlexyPoolDataSource+ by adding the following +hibernate.connection.provider_class+ property to your existing JPA configuration:
