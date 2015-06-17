@@ -1,11 +1,13 @@
-=== Current Release version
+== Current Release version
 
 Make sure you add this to your *pom.xml*
 
 [source,xml]
 ----
-<flexy-pool.version>1.1.1</flexy-pool.version>
+<flexy-pool.version>1.2.0</flexy-pool.version>
 ----
+
+== Stand-alone environments
 
 === Connection Pool Settings
 
@@ -339,3 +341,9 @@ public class DataSourceConfiguration {
     }
 }
 ----
+
+== Managed environments
+
+In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
+
+* https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
