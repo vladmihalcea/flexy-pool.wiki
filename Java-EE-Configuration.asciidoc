@@ -1,0 +1,18 @@
+== Java EE Application servers
+
+=== Maven dependency
+
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
+	<artifactId>flexy-java-ee</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
+
+In a Java EE environment, the DataSource is managed/provided by the Application Server through a JNDI lookup. Each Application server has a specific way of setting up a DataSource and the actual implementation doesn't allow adjusting the pool size dynamically. In most Java EE applications, FlexyPool can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
+
+=== Hibernate DataSource proxy
+
+http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html
