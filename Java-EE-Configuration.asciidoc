@@ -11,11 +11,23 @@
 </dependency>
 ----
 
-In a Java EE environment, the DataSource is managed/provided by the Application Server through a JNDI lookup. Each Application server has a specific way of setting up a DataSource and the actual implementation doesn't allow adjusting the pool size dynamically. In most Java EE applications, FlexyPool can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
+In a *Java EE* environment, the +DataSource+ is managed/provided by the Application Server through a *JNDI* lookup. Each Application server has a specific way of setting up a +DataSource+ and the actual implementation doesn't allow adjusting the pool size dynamically. In most *Java EE* applications, *FlexyPool* can only monitor the connection pool usage, without providing a dynamic pool sizing strategy.
 
-=== Hibernate DataSource proxy
+Because we operate in a managed environment, we can no longer configure the +DataSource+ programatically, so we need to use the declarative configuration support.
 
-If you are using Hibernate, you can substitute the JPA configured DataSource (e.g. defined in persistence.xml) with FlexyPoolDataSource by adding the following +hibernate.connection.provider_class+ property to your existing JPA configuration:
+=== Declarative Flexypool configuration
+
+By default, *FlexyPool* looks for the +flexy-pool.properties+ file in the current Class-path. The location can be customized using the +flexy.pool.properties.path+ *System property* , which can be an:
+
+* URL (e.g. file:/D:/wrk/vladmihalcea/flexy-pool/flexy-pool-core/target/test-classes/flexy-pool.properties)
+* File system path (e.g. D:\wrk\vladmihalcea\flexy-pool\flexy-pool-core\target\test-classes\flexy-pool.properties)
+* Class-path nested path (e.g. nested/fp.properties)
+
+The properties file may contain the following configuration options:
+
+=== Hibernate Connection Provider
+
+If you are using Hibernate, you can substitute the JPA configured +DataSource+ (e.g. defined in persistence.xml) with +FlexyPoolDataSource+ by adding the following +hibernate.connection.provider_class+ property to your existing JPA configuration:
 
 [source,xml]
 ----
@@ -49,6 +61,8 @@ If you are using Hibernate, you can substitute the JPA configured DataSource (e.
 </persistence>
 ----
 
-When Hibernate bootstraps, the +FlexyPoolHibernateConnectionProvider+ will take the existing DataSource and decorate it with the FlexyPoolDataSource proxy.
+When *Hibernate* bootstraps, the +FlexyPoolHibernateConnectionProvider+ will take the existing +DataSource+ and decorate it with the +FlexyPoolDataSource+ proxy.
+
+
 
 http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html
