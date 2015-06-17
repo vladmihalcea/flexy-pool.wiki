@@ -7,6 +7,12 @@ Make sure you add this to your *pom.xml*
 <flexy-pool.version>1.2.0</flexy-pool.version>
 ----
 
+== Managed environments
+
+In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
+
+* https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
+
 == Stand-alone environments
 
 === Connection Pool Settings
@@ -341,9 +347,3 @@ public class DataSourceConfiguration {
     }
 }
 ----
-
-== Managed environments
-
-In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
-
-* https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
