@@ -126,6 +126,124 @@ If you are using Hibernate, you can substitute the JPA configured +DataSource+ (
 
 When *Hibernate* bootstraps, the +FlexyPoolHibernateConnectionProvider+ will take the existing +DataSource+ and decorate it with the +FlexyPoolDataSource+ proxy.
 
+=== Instantiating the actual DataSource at runtime
 
+We can instantiate the actual DataSource when FlexyPool is initialized. For example, if we use the following properties:
 
-http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html
+[source,text]
+----
+flexy.pool.data.source.unique.name=unique-name
+flexy.pool.data.source.class.name=org.hsqldb.jdbc.JDBCDataSource
+flexy.pool.data.source.property.user=sa
+flexy.pool.data.source.property.password=
+flexy.pool.data.source.property.url=jdbc:hsqldb:mem:test
+flexy.pool.metrics.reporter.jmx.auto.start=true
+----
+
+and let's say we are using the following  http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html[DataSourceDefinitions]:
+
+[source,java]
+----
+@DataSourceDefinition(
+        name = "java:global/jdbc/default",
+        className = "org.hsqldb.jdbc.JDBCDataSource",
+        url = "jdbc:hsqldb:mem:test",
+        initialPoolSize = 3,
+        maxPoolSize = 5
+)
+@Stateless
+public class DefaultDataSourceConfiguration {
+}
+
+@DataSourceDefinition(
+        name = "java:global/jdbc/flexypool",
+        className = "com.vladmihalcea.flexypool.FlexyPoolDataSource")
+@Stateless
+public class FlexyPoolDataSourceConfiguration {
+}
+----
+
+The +persistence.xml+ uses the FlexyPoolDataSource JNDI lcoation:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://java.sun.com/xml/ns/persistence
+        http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+    <persistence-unit name="persistenceUnit" transaction-type="JTA">
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <jta-data-source>java:global/jdbc/flexypool</jta-data-source>
+
+        <properties>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <property name="hibernate.show_sql" value="true"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.HSQLDialect"/>
+
+            <property name="hibernate.transaction.jta.platform" value="org.hibernate.service.jta.platform.internal.SunOneJtaPlatform"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+----
+
+The +FlexyPoolDataSource+ is instantiated using the currently available configuration file and it's made available through JNDI.
+
+=== Locating the actual DataSource from JNDI
+
+The actual +DataSource+ might be already available in JNDI (e.g. java:global/jdbc/default).
+
+The +persistence.xml+ is configured like this:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0" xmlns="http://java.sun.com/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://java.sun.com/xml/ns/persistence
+        http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+    <persistence-unit name="persistenceUnit" transaction-type="JTA">
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <jta-data-source>java:global/jdbc/flexypool</jta-data-source>
+
+        <properties>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <property name="hibernate.show_sql" value="true"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.HSQLDialect"/>
+
+            <property name="hibernate.transaction.jta.platform" value="org.hibernate.service.jta.platform.internal.SunOneJtaPlatform"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+----
+
+We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/flexypool+ JNDI name:
+
+@DataSourceDefinition(
+        name = "java:global/jdbc/flexypool",
+        className = "com.vladmihalcea.flexypool.FlexyPoolDataSource")
+@Stateless
+public class FlexyPoolDataSourceConfiguration {
+}
+
+And we need to instruct FlexyPool to locate the actual +DataSource+ from JNDI:
+
+[source,text]
+----
+flexy.pool.data.source.unique.name=unique-name
+flexy.pool.data.source.jndi.name=java:global/jdbc/default
+flexy.pool.metrics.reporter.jmx.auto.start=true
+----
+
