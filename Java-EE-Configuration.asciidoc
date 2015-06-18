@@ -140,21 +140,10 @@ flexy.pool.data.source.property.url=jdbc:hsqldb:mem:test
 flexy.pool.metrics.reporter.jmx.auto.start=true
 ----
 
-and let's say we are using the following  http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html[DataSourceDefinitions]:
+and let's say we are using the following  http://docs.oracle.com/javaee/7/api/javax/annotation/sql/DataSourceDefinition.html[DataSourceDefinition]:
 
 [source,java]
 ----
-@DataSourceDefinition(
-        name = "java:global/jdbc/default",
-        className = "org.hsqldb.jdbc.JDBCDataSource",
-        url = "jdbc:hsqldb:mem:test",
-        initialPoolSize = 3,
-        maxPoolSize = 5
-)
-@Stateless
-public class DefaultDataSourceConfiguration {
-}
-
 @DataSourceDefinition(
         name = "java:global/jdbc/flexypool",
         className = "com.vladmihalcea.flexypool.FlexyPoolDataSource")
@@ -233,6 +222,17 @@ We now need to register the +FlexyPoolDataSource+ under the +java:global/jdbc/fl
 
 [source,java]
 ----
+@DataSourceDefinition(
+        name = "java:global/jdbc/default",
+        className = "org.hsqldb.jdbc.JDBCDataSource",
+        url = "jdbc:hsqldb:mem:test",
+        initialPoolSize = 3,
+        maxPoolSize = 5
+)
+@Stateless
+public class DefaultDataSourceConfiguration {
+}
+
 @DataSourceDefinition(
         name = "java:global/jdbc/flexypool",
         className = "com.vladmihalcea.flexypool.FlexyPoolDataSource")
