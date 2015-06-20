@@ -25,10 +25,11 @@
 	<property name="connectionTimeoutInMs" value="1000"/>
 </bean>
 ----
-
+____
 You should not use *IncrementPoolOnTimeoutConnectionAcquiringStrategy* because BoneCP does not support pool resizing natively, as C3P0. This way, it's impossible to guarantee what will happen to the current acquired connections one the pool has to be destroyed and recreated, only to take into consideration the new pool size.
 
 If you use it, you'll get an *UnsupportedOperationException* whenever the max pool size is about to be changed.
+____
 
 ==== Spring Java-Bean Configuration
 
