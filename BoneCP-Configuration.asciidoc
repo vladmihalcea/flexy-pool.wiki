@@ -25,6 +25,11 @@
 	<property name="connectionTimeoutInMs" value="1000"/>
 </bean>
 ----
+
+You should not use *IncrementPoolOnTimeoutConnectionAcquiringStrategy* because BoneCP does not support pool resizing natively, as C3P0. This way, it's impossible to guarantee what will happen to the current acquired connections one the pool has to be destroyed and recreated, only to take into consideration the new pool size.
+
+If you use it, you'll get an *UnsupportedOperationException* whenever the max pool size is about to be changed.
+
 ==== Spring Java-Bean Configuration
 
 [source,java]
@@ -51,7 +56,6 @@ public class FlexyPoolConfiguration {
     public FlexyPoolDataSource dataSource() {
         Configuration<BoneCPDataSource> configuration = configuration();
         return new FlexyPoolDataSource<BoneCPDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
                 new RetryConnectionAcquiringStrategy.Factory(2)
         );
     }
@@ -72,9 +76,6 @@ public class FlexyPoolConfiguration {
 	<constructor-arg ref="configuration"/>
 	<constructor-arg>
 		<array>
-			<bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory">
-				<constructor-arg value="5"/>
-			</bean>
 			<bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
 				<constructor-arg value="2"/>
 			</bean>
