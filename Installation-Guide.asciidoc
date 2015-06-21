@@ -19,16 +19,14 @@ In a managed environment (e.g. *Java EE*), we need to use a declarative configur
 
 Depending on your current project connection pool choice you need to follow one of these guides first:
 
-*JDBC Connection Pools
-
+* JDBC Connection Pools
 ** https://github.com/vladmihalcea/flexy-pool/wiki/DBCP-Configuration[DBCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/DBCP2-Configuration[DBCP2]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/C3P0-Configuration[C3P0]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/BoneCP-Configuration[BoneCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/HikariCP-Configuration[HikariCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/TomcatCP-Configuration[TomcatCP]
-
-*JTA Transaction Managers
+* JTA Transaction Managers
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Atomikos-TransactionsEssentials-Configuration[Atomikos TransactionsEssentials]
 
