@@ -37,15 +37,15 @@ Flexy Pool defaults to https://dropwizard.github.io/metrics[Dropwizard Metrics] 
 
 === Dropwizard (a.k.a Codahale) Metrics
 
-Make sure you read the Codahale manual first, especially the Reservoir section as it greatly influences the Metrics results. 
+Make sure you read the Dropwizard/Codahale manual first, especially the Reservoir section as it greatly influences the Metrics results. 
 
-==== Codahale Reservoirs
+==== Dropwizard/Codahale Reservoirs
 
 Basically there are four reservoir options:
 
 * https://dropwizard.github.io/metrics/3.1.0/manual/core/#uniform-reservoirs[Uniform Reservoir] is useful when you are interested in all the data that was ever produced as opposed to a time window data snapshot.
 
-* https://dropwizard.github.io/metrics/3.1.0/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Codahale and FlexyPool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
+* https://dropwizard.github.io/metrics/3.1.0/manual/core/#exponentially-decaying-reservoirs[Exponentially Decaying Reservoir] is the default Reservoir used by both Dropwizard/Codahale and FlexyPool. It *aproximates* the last five minutes of data, so the metrics are meaningful only for the most recent data.
 
 * https://dropwizard.github.io/metrics/3.1.0/manual/core/#sliding-window-reservoirs[Sliding Window Reservoir] only considers *the last N data entries*, so the metrics are meaningful only for the most recent data.
 
@@ -53,7 +53,7 @@ Basically there are four reservoir options:
 
 ==== A real-life example
 
-The following Metrics example was produced suing the following Configuration. I explicitly set the MetricsFactory option to use the CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY, which uses the Codahale UniformReservoir.
+The following Metrics example was produced suing the following Configuration. I explicitly set the MetricsFactory option to use the DropwizardMetrics.UNIFORM_RESERVOIR_FACTORY or the CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY, which uses the Dropwizard/Codahale UniformReservoir.
 
 [source,xml]
 ----
