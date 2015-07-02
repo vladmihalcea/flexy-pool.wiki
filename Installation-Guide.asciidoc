@@ -104,8 +104,8 @@ public class FlexyPoolConfiguration {
 |metricsFactory
 |Supplied through Configuration.Builder setMetricsFactory
 |true
-|CodahaleMetrics.FACTORY
-|The metrics factory allows to customize the metrics implementation. A https://dropwizard.github.io/metrics/[Coda Hale Metrics] implementation is being supplied
+|CodahaleMetrics.FACTORY or DropwizardMetrics.FACTORY
+|The metrics factory allows to customize the metrics implementation. A https://dropwizard.github.io/metrics/[CodaHale/Dropwizard Metrics] implementation is being supplied
 
 |connectionProxyFactory
 |Supplied through Configuration.Builder setConnectionProxyFactory
