@@ -64,7 +64,7 @@ The properties file may contain the following configuration options:
 
 |flexy.pool.metrics.factory
 |true
-|CodahaleMetrics.FACTORY or DropwizardMetrics.FACTORY
+|DropwizardMetrics.FACTORY or CodahaleMetrics.FACTORY
 |Specifies the MetricsFactory used for creating Metrics
 
 |flexy.pool.metrics.reporter.log.millis
