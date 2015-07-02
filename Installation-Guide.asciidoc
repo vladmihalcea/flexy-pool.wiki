@@ -1,28 +1,41 @@
-=== Current Release version
+== Current Release version
 
 Make sure you add this to your *pom.xml*
 
 [source,xml]
 ----
-<flexy-pool.version>1.0.4</flexy-pool.version>
+<flexy-pool.version>1.2.2</flexy-pool.version>
 ----
+
+== Managed environments
+
+In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
+
+* https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
+
+== Stand-alone environments
 
 === Connection Pool Settings
 
 Depending on your current project connection pool choice you need to follow one of these guides first:
 
-* https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
-* https://github.com/vladmihalcea/flexy-pool/wiki/DBCP-Configuration[DBCP]
-* https://github.com/vladmihalcea/flexy-pool/wiki/DBCP2-Configuration[DBCP2]
-* https://github.com/vladmihalcea/flexy-pool/wiki/C3P0-Configuration[C3P0]
-* https://github.com/vladmihalcea/flexy-pool/wiki/BoneCP-Configuration[BoneCP]
-* https://github.com/vladmihalcea/flexy-pool/wiki/HikariCP-Configuration[HikariCP]
+* JDBC Connection Pools
+** https://github.com/vladmihalcea/flexy-pool/wiki/DBCP-Configuration[DBCP]
+** https://github.com/vladmihalcea/flexy-pool/wiki/DBCP2-Configuration[DBCP2]
+** https://github.com/vladmihalcea/flexy-pool/wiki/C3P0-Configuration[C3P0]
+** https://github.com/vladmihalcea/flexy-pool/wiki/HikariCP-Configuration[HikariCP]
+** https://github.com/vladmihalcea/flexy-pool/wiki/TomcatCP-Configuration[TomcatCP]
+** https://github.com/vladmihalcea/flexy-pool/wiki/BoneCP-Configuration[BoneCP]
+** https://github.com/vladmihalcea/flexy-pool/wiki/Vibur-DBCP-Configuration[Vibur DBCP]
+* JTA Transaction Managers
+** https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
+** https://github.com/vladmihalcea/flexy-pool/wiki/Atomikos-TransactionsEssentials-Configuration[Atomikos TransactionsEssentials]
 
-=== Flexy Pool Settings
+=== FlexyPool Settings
 
 ==== Configuration
 
-Each Flexy Pool instance requires a data source specific Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance. You'll have to rename your target Data Source (e.g from *dataSource* to *poolingDataSource*), as the Flexy Pool Data Source will impersonate the actual Data Source.
+Each FlexyPool instance requires a data source specific Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance. You'll have to rename your target Data Source (e.g from *dataSource* to *poolingDataSource*), as the FlexyPool Data Source will impersonate the actual Data Source.
 
 A full Configuration would look like this:
 
@@ -74,7 +87,7 @@ public class FlexyPoolConfiguration {
 |Supplied through Configuration.Builder constructor
 |false
 |N/A
-|Each Flexy Pool instance requires a unique name so that JMX domains won't clash
+|Each FlexyPool instance requires a unique name so that JMX domains won't clash
 
 |targetDataSource
 |Supplied through Configuration.Builder constructor
@@ -91,8 +104,8 @@ public class FlexyPoolConfiguration {
 |metricsFactory
 |Supplied through Configuration.Builder setMetricsFactory
 |true
-|CodahaleMetrics.FACTORY
-|The metrics factory allows to customize the metrics implementation. A http://metrics.codahale.com/[Coda Hale] implementation is being supplied
+|DropwizardMetrics.FACTORY or CodahaleMetrics.FACTORY
+|The metrics factory allows to customize the metrics implementation. A https://dropwizard.github.io/metrics/[Dropwizard/CodaHale Metrics] implementation is being supplied
 
 |connectionProxyFactory
 |Supplied through Configuration.Builder setConnectionProxyFactory
@@ -135,7 +148,7 @@ public FlexyPoolDataSource dataSource() {
 
 |configuration
 |false
-|Each Flexy Pool instance requires it's own configuration
+|Each FlexyPool instance requires it's own configuration
 
 |strategies
 |true
@@ -146,7 +159,7 @@ public FlexyPoolDataSource dataSource() {
 
 A Strategy is a connection acquiring safety mechanisms, a resort that's called when a connection is not successfully fetched from the target Connection Pool. You can define your own Strategies, since this is a trivial job to do.
 
-Flexy Pool comes with the following default strategies
+FlexyPool comes with the following default strategies
 
 ===== IncrementPoolOnTimeoutConnectionAcquiringStrategy
 
@@ -161,6 +174,10 @@ This strategy will increment the target connection pool maximum size on connecti
 |maxOverflowPoolSize
 |false
 |This is the maximum limit a target connection pool can stretch to
+
+|timeoutMillis
+|true
+|If the connection acquiring time takes more than this value a pool size increment is attempted. If this value is not supplied, the target pool timeout will be used instead, so that when the target pool throws a timeout exception the pool size increment is attempted.
 |===
 
 The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquire timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
@@ -200,7 +217,7 @@ This strategy is useful for those connection pools lacking a connection acquirin
 
 ==== Customized Metrics
 
-An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct Flexy Pool to use a different reporting mechanism than the default ones. 
+An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct FlexyPool to use a different reporting mechanism than the default ones. 
 
 You may wish to customize different Reservoirs for specific Metrics or to use a CSV reporter and this is how you can do it:
 
@@ -229,6 +246,9 @@ public class DataSourceConfiguration {
 
     @Value("${data.source.acquisitionTimeout}")
     private int dataSourceAcquisitionTimeout;
+
+    @Value("${data.source.connectionAcquireTimeoutMillis}")
+    private int dataSourceConnectionAcquireTimeoutMillis;
 
     @Value("${data.source.shareTransactionConnections}")
     private boolean shareTransactionConnections;
@@ -321,10 +341,11 @@ public class DataSourceConfiguration {
     }
 
     @Bean(initMethod = "start", destroyMethod = "stop")
-    public FlexyPoolDataSource dataSource() {
+    public FlexyPoolDataSource dtfDataSource() {
         Configuration<PoolingDataSource> configuration = configuration();
         return new FlexyPoolDataSource<PoolingDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow),
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow,
+                        dataSourceConnectionAcquireTimeoutMillis),
                 new RetryConnectionAcquiringStrategy.Factory(dataSourceRetryAttempts)
         );
     }
