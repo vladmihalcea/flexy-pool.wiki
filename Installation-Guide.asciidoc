@@ -307,6 +307,16 @@ This strategy is useful for those connection pools lacking a connection acquirin
 |This is the maximum number of retries attempts before giving up
 |===
 
+==== Event Handling
+
+You can register your own event handlers for the following events:
+
+* ConnectionAcquireTimeoutEvent (generated when a connection acquire timeout exception is thrown)
+* ConnectionAcquireTimeThresholdExceededEvent (generated when the connection acquire threshold given by the __connectionAcquireTimeThresholdMillis__ configuration property is exceeded)
+* ConnectionLeaseTimeThresholdExceededEvent (generated when the connection lease threshold given by the __connectionLeaseTimeThresholdMillis__ configuration property is exceeded)
+
+To supply the custom event listeners you should use the __eventListenerResolver__ configuration property.
+
 ==== Customized Metrics
 
 An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct FlexyPool to use a different reporting mechanism than the default ones. 
