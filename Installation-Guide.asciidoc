@@ -4,7 +4,18 @@ Make sure you add this to your *pom.xml*
 
 [source,xml]
 ----
-<flexy-pool.version>1.2.2</flexy-pool.version>
+<flexy-pool.version>1.2.3</flexy-pool.version>
+----
+
+If you are using Java 1.7 or above you might want to add the following dependency:
+
+[source,xml]
+----
+<dependency>
+    <groupId>com.vladmihalcea.flexy-pool</groupId>
+    <artifactId>flexy-pool-core-java7</artifactId>
+    <version>${flexy-pool.version}</version>
+</dependency>
 ----
 
 == Managed environments
@@ -110,8 +121,8 @@ public class FlexyPoolConfiguration {
 |connectionProxyFactory
 |Supplied through Configuration.Builder setConnectionProxyFactory
 |true
-|JdkConnectionProxyFactory.INSTANCE
-|The connection proxy provider. A JDK Dynamic Proxies implementation is being supplied
+|ConnectionDecoratorFactory.INSTANCE
+|The connection proxy provider. You can choose between decorating Connections and a JDK Dynamic Proxies implementation
 
 |jmxEnabled
 |Supplied through Configuration.Builder setJmxEnabled
