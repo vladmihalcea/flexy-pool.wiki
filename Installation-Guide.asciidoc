@@ -317,6 +317,10 @@ You can register your own event handlers for the following events:
 
 To supply the custom event listeners you should use the __eventListenerResolver__ configuration property.
 
+____
+You should be aware that these events are published synchronously so you should avoid executing some time-consuming event handling logic because that would add an extra overhead to the current transaction and connection holding. If your event handling logic is time-consuming, you should consider submitting the event to an __ExecutorService__ and execute it in one of its own worker threads.
+____
+
 ==== Customized Metrics
 
 An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct FlexyPool to use a different reporting mechanism than the default ones. 
