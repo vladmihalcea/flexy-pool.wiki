@@ -55,11 +55,61 @@ A full Configuration would look like this:
 @org.springframework.context.annotation.Configuration
 public class FlexyPoolConfiguration {
 
+    public static class ConnectionAcquireTimeThresholdExceededEventListener
+            extends EventListener<ConnectionAcquireTimeThresholdExceededEvent> {
+
+        public static final Logger LOGGER = LoggerFactory.getLogger(
+                ConnectionAcquireTimeThresholdExceededEventListener.class);
+
+        public ConnectionAcquireTimeThresholdExceededEventListener() {
+            super(ConnectionAcquireTimeThresholdExceededEvent.class);
+        }
+
+        @Override
+        public void on(ConnectionAcquireTimeThresholdExceededEvent event) {
+            LOGGER.info("Caught event {}", event);
+        }
+    }
+
+    public static class ConnectionLeaseTimeThresholdExceededEventListener
+            extends EventListener<ConnectionLeaseTimeThresholdExceededEvent> {
+
+        public static final Logger LOGGER = LoggerFactory.getLogger(
+                ConnectionLeaseTimeThresholdExceededEventListener.class);
+
+        public ConnectionLeaseTimeThresholdExceededEventListener() {
+            super(ConnectionLeaseTimeThresholdExceededEvent.class);
+        }
+
+        @Override
+        public void on(ConnectionLeaseTimeThresholdExceededEvent event) {
+            LOGGER.info("Caught event {}", event);
+        }
+    }
+
+    public static class ConnectionAcquireTimeoutEventListener
+            extends EventListener<ConnectionAcquireTimeoutEvent> {
+
+        public static final Logger LOGGER = LoggerFactory.getLogger(
+                ConnectionAcquireTimeoutEventListener.class);
+
+        public ConnectionAcquireTimeoutEventListener() {
+            super(ConnectionAcquireTimeoutEvent.class);
+        }
+
+        @Override
+        public void on(ConnectionAcquireTimeoutEvent event) {
+            LOGGER.info("Caught event {}", event);
+        }
+    }
+    
     @Autowired
     private PoolingDataSource poolingDataSource;
 
     @Value("${flexy.pool.uniqueId}")
     private String uniqueId;
+
+    
 
     @Bean
     public Configuration<PoolingDataSource> configuration() {
@@ -68,10 +118,23 @@ public class FlexyPoolConfiguration {
                 poolingDataSource,
                 BitronixPoolAdapter.FACTORY
         )
-        .setMetricsFactory(CodahaleMetrics.UNIFORM_RESERVOIR_FACTORY)
-        .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
-        .setJmxEnabled(true)
+        .setMetricsFactory(MetricsFactoryResolver.INSTANCE.resolve())
+        .setConnectionProxyFactory(ConnectionDecoratorFactoryResolver.INSTANCE.resolve())
         .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
+        .setJmxEnabled(true)
+        .setJmxAutoStart(true)
+        .setConnectionAcquireTimeThresholdMillis(50L)
+        .setConnectionLeaseTimeThresholdMillis(250L)
+        .setEventListenerResolver(new EventListenerResolver() {
+            @Override
+            public List<EventListener<? extends Event>> resolveListeners() {
+                return Arrays.<EventListener<? extends Event>>asList(
+                    new ConnectionAcquireTimeoutEventListener(),
+                    new ConnectionAcquireTimeThresholdExceededEventListener(),
+                    new ConnectionAcquireTimeoutEventListener()
+                );
+            }
+        })
         .build();
     }
 
@@ -135,6 +198,24 @@ public class FlexyPoolConfiguration {
 |true
 |TimeUnit.MINUTES.toMillis(5)
 |Specifies the metrics log reported interval
+
+|eventListenerResolver
+|Supplied through Configuration.Builder setEventListenerResolver
+|true
+|N/A
+|Specifies a class name responsible for supplying the EventListener implementations
+
+|connectionAcquireTimeThresholdMillis 
+|Supplied through Configuration.Builder setConnectionAcquireTimeThresholdMillis
+|true
+|Long.MAX_VALUE
+|Specifies a time threshold for the connection acquire request. When the time limit is exceeded a log entry will be generated and a ConnectionAcquireTimeThresholdExceededEvent will be published.
+
+|connectionLeaseTimeThresholdMillis 
+|Supplied through Configuration.Builder setConnectionLeaseTimeThresholdMillis
+|true
+|Long.MAX_VALUE
+|Specifies a time threshold for the connection lease. When the time limit is exceeded a log entry will be generated and a ConnectionLeaseTimeThresholdExceededEvent will be published.
 |===
 
 ==== Data Source
