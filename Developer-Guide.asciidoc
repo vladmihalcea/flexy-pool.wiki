@@ -1,0 +1,14 @@
+FlexyPool is meant for enterprise systems and so it must be compiled and built against the lowest Java version currently in use. Until all systems upgrade to Java 1.7, we must use Java 1.6 for building the most part of FlexyPool.
+
+To build the project you need to define the following environment variables:
+
+[source,shell]
+----
+SET JAVA_HOME_6=C:\Program Files\Java\jdk1.6.0
+SET JAVA_HOME_7=C:\Program Files\Java\jdk1.7.0
+SET JAVA_HOME_8=C:\Program Files\Java\jdk1.8.0
+----
+
+* By default, the JAVA_HOME_6 will be used for most Maven modules.
+* JAVA_HOME_7 is only required for __flexy-pool-core-java7__, __flexy-dbcp__, __flexy-tomee__.
+* JAVA_HOME_8 is used for __flexy-test-hikaricp-java8__ because HikariCP 2.x.x has switched to Java 1.8 
