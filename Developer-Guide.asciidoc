@@ -24,4 +24,24 @@ After setting these environment variables you can build the project with Maven
 mvn clean install
 ----
 
+*3. Releasing the project*
 
+After a milestone is ready for being released the following scripts should be executed:
+
+[source,shell]
+----
+release-prepare.bat ${gpg-passphrase}
+---- 
+
+The __${gpg-passphrase}__ is mandatory and it's used to sign the Maven artefacts. This command will create a release branch and a tag and will bump versions up to the next development iteration.
+
+To upload the built artefact to Maven Central you need to execute the following command:
+
+[source,shell]
+----
+release-perform.bat ${gpg-passphrase}
+---- 
+
+The __${gpg-passphrase}__ is again mandatory and it's used to verify the author is who he claims he is. This will upload the artefacts to Maven Central.
+
+After the artefacts are uploaded to Maven Central, you need to log into https://oss.sonatype.org/index.html#stagingRepositories[OSS] and __close and release__ the uploaded Artefacts.
