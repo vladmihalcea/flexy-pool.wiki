@@ -1,5 +1,12 @@
 <img src="https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/FlexyPoolLogo.jpg" alt="Flexy Pool Logo" height="196">
 
+[![License](https://img.shields.io/github/license/vladmihalcea/flexy-pool.svg)](https://raw.githubusercontent.com/vladmihalcea/flexy-pool/master/LICENSE)
+[![Maven Central](https://img.shields.io/maven-central/v/com.vladmihalcea.flexy-pool/flexy-pool-parent.svg)](http://search.maven.org/#artifactdetails|com.vladmihalcea.flexy-pool|flexy-pool-parent|1.2.4|pom)
+[![JavaDoc](https://img.shields.io/badge/javadoc-1.2.4-blue.svg)](http://www.javadoc.io/doc/com.vladmihalcea.flexy-pool/flexy-pool-core/1.2.4)
+
+[![Build Status](https://travis-ci.org/vladmihalcea/flexy-pool.svg)](https://travis-ci.org/vladmihalcea/flexy-pool)
+[![Coverage Status](https://coveralls.io/repos/vladmihalcea/flexy-pool/badge.svg?branch=master)](https://coveralls.io/r/vladmihalcea/flexy-pool?branch=master)
+
 ### Introduction
 
 The FlexyPool library adds metrics and flexible strategies to a given Connection Pool, allowing it to resize on demand.
@@ -40,6 +47,12 @@ This is very handy since most connection pools offer a limited set of dynamic co
 
 ### In the Press
 
+FlexyPool is explained in great details in the "High-Performance Java Persistence" book:
+
+<a href="https://leanpub.com/high-performance-java-persistence">
+<img src="https://vladmihalcea.files.wordpress.com/2015/10/highperformancejavapersistencesmall.jpg" alt="High-Performance Java Persistence">
+</a>
+
 1. [The anatomy of Connection Pooling](http://vladmihalcea.com/2014/04/17/the-anatomy-of-connection-pooling)
 2. [FlexyPool, reactive connection pooling](http://vladmihalcea.com/2014/04/25/flexy-pool-reactive-connection-pooling)
 3. [Professional connection pool sizing](http://vladmihalcea.com/2014/04/30/professional-connection-pool-sizing)
@@ -57,6 +70,13 @@ This is very handy since most connection pools offer a limited set of dynamic co
 > We use it everywhere in our stack, ranging from our frontends to the backend services.
 >
 > -- <cite>Antti Koivisto, Software Architect, Etuovi.com</cite>
+
+<a href="http://www.mitchandmates.com/"><img src="http://www.mitchandmates.com/uploads/images/logo_mitchandmates.png" height="34" width="127"/></a> software company specializing in products and services for health care.
+
+> Mitch&Mates uses FlexyPool in all it's environments. It gives us the ability to measure performance and scalability, detect potential flaws and improve intensive loads.
+> Additionally, we compared several connection pool libraries which decided us to switch to another provider.
+>
+> -- <cite>Bram Mommaerts, Software Engineer, Mitch&Mates NV</cite>
 
 ### Requirements
 
