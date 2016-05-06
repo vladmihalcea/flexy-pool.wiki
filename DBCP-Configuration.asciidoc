@@ -11,6 +11,18 @@
 </dependency>
 ----
 
+=== Gradle dependency
+
+[source, groovy]
+----
+ext {
+  flexypoolVersion = 124
+}
+dependencies {
+   compile "com.vladmihalcea.flexy-pool:flexy-dbcp:${flexypoolVersion}"
+}
+----
+
 === Data Source Specific Configuration
 
 [source,xml]
