@@ -26,6 +26,8 @@ In a managed environment (e.g. *Java EE*), we need to use a declarative configur
 
 == Stand-alone environments
 
+For **Spring Boot**, check out this https://github.com/gavlyukovskiy/spring-boot-data-source-decorator[flexy-pool-spring-boot-starter] written by Arthur Gavlyukovskiy.
+
 === Connection Pool Settings
 
 Depending on your current project connection pool choice you need to follow one of these guides first:
