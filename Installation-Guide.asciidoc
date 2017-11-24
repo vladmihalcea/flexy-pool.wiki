@@ -40,6 +40,7 @@ Depending on your current project connection pool choice you need to follow one 
 ** https://github.com/vladmihalcea/flexy-pool/wiki/TomcatCP-Configuration[TomcatCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/BoneCP-Configuration[BoneCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Vibur-DBCP-Configuration[Vibur DBCP]
+** https://github.com/vladmihalcea/flexy-pool/wiki/Druid-Configuration[Druid]
 * JTA Transaction Managers
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Atomikos-TransactionsEssentials-Configuration[Atomikos TransactionsEssentials]
