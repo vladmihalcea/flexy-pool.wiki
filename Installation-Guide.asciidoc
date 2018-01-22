@@ -223,13 +223,13 @@ public class FlexyPoolConfiguration {
 |Supplied through Configuration.Builder constructor
 |false
 |N/A
-|The specific pool adaptor factory associated to the target DataSource
+|The specific pool adaptor factory associated with the target DataSource
 
 |metricsFactory
 |Supplied through Configuration.Builder setMetricsFactory
 |true
-|DropwizardMetrics.FACTORY or CodahaleMetrics.FACTORY
-|The metrics factory allows customizing the metrics implementation. A https://dropwizard.github.io/metrics/[Dropwizard/CodaHale Metrics] implementation is being supplied
+|DropwizardMetrics.FACTORY
+|The metrics factory allows customizing the metrics implementation. A https://dropwizard.github.io/metrics/[Dropwizard Metrics] implementation is being supplied
 
 |connectionProxyFactory
 |Supplied through Configuration.Builder setConnectionProxyFactory
@@ -457,7 +457,7 @@ public class DataSourceConfiguration {
         .setMetricsFactory(new MetricsFactory() {
             @Override
             public Metrics newInstance(ConfigurationProperties configurationProperties) {
-                return new CodahaleMetrics(configurationProperties, new ReservoirFactory() {
+                return new DropwizardMetrics(configurationProperties, new ReservoirFactory() {
                     @Override
                     public Reservoir newInstance(Class<? extends Metric> metricClass, String metricName) {
                         if(Timer.class.isAssignableFrom(metricClass)) {
