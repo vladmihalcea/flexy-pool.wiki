@@ -1,19 +1,17 @@
 *1. Setting up the environment*
 
-FlexyPool is meant for enterprise systems and so it must be compiled and built against the lowest Java version currently in use. Until all systems upgrade to Java 1.7, we must use Java 1.6 for building the most part of FlexyPool.
+FlexyPool is meant for enterprise systems and so it must be compiled and built against the lowest Java version currently in use. Until all systems upgrade to Java 1.9, we must use Java 1.8 for building the most part of FlexyPool.
 
 To build the project you need to define the following environment variables:
 
 [source,shell]
 ----
-SET JAVA_HOME_6=C:\Program Files\Java\jdk1.6.0
-SET JAVA_HOME_7=C:\Program Files\Java\jdk1.7.0
 SET JAVA_HOME_8=C:\Program Files\Java\jdk1.8.0
+SET JAVA_HOME_9=C:\Program Files\Java\jdk1.9.0
 ----
 
-* By default, the JAVA_HOME_6 will be used for most Maven modules.
-* JAVA_HOME_7 is only required for __flexy-pool-core-java7__, __flexy-dbcp__, __flexy-tomee__.
-* JAVA_HOME_8 is used for __flexy-test-hikaricp-java8__ because HikariCP 2.x.x has switched to Java 1.8 
+* By default, the JAVA_HOME_8 will be used for most Maven modules.
+* JAVA_HOME_9 is used for __flexy-test-hikaricp-java9__.
 
 *2. Building the project*
 
@@ -33,15 +31,15 @@ After a milestone is ready for being released the following scripts should be ex
 release-prepare.bat ${gpg-passphrase}
 ---- 
 
-The __${gpg-passphrase}__ is mandatory and it's used to sign the Maven artefacts. This command will create a release branch and a tag and will bump versions up to the next development iteration.
+The __${gpg-passphrase}__ is mandatory and it's used to sign the Maven artifacts. This command will create a release branch and a tag and will bump versions up to the next development iteration.
 
-To upload the built artefact to Maven Central you need to execute the following command:
+To upload the built artifact to Maven Central you need to execute the following command:
 
 [source,shell]
 ----
 release-perform.bat ${gpg-passphrase}
 ---- 
 
-The __${gpg-passphrase}__ is again mandatory and it's used to verify the author is who he claims he is. This will upload the artefacts to Maven Central.
+The __${gpg-passphrase}__ is again mandatory and it's used to verify the author is who he claims he is. This will upload the artifacts to Maven Central.
 
-After the artefacts are uploaded to Maven Central, you need to log into https://oss.sonatype.org/index.html#stagingRepositories[OSS] and __close and release__ the uploaded Artefacts.
+After the artifacts are uploaded to Maven Central, you need to log into https://oss.sonatype.org/index.html#stagingRepositories[OSS] and __close and release__ the uploaded Artefacts.
