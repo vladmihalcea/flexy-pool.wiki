@@ -1,12 +1,16 @@
-== Current Release version
+= Java 8 or later
 
-Make sure you add this to your *pom.xml*
+If you are using Java 8 or later edition of Java, then this is the latest FlexyPool release version:
 
 [source,xml]
 ----
 <flexy-pool.version>2.0.0</flexy-pool.version>
 ----
 
+Make sure you add this to your *pom.xml*.
+
+[NOTE]
+====
 If you are using Java 1.9 or above you might want to add the following dependency:
 
 [source,xml]
@@ -17,16 +21,13 @@ If you are using Java 1.9 or above you might want to add the following dependenc
     <version>${flexy-pool.version}</version>
 </dependency>
 ----
+====
 
-== Java and Dropwizard version
+If you're using Java 8 (or later), the FlexyPool defaults to using Dropwizard Metrics 4.
 
-=== Java 8 and Dropwizard 4
-
-FlexyPool 2.x requires at least Java 8 and Dropwizard 4.
-
-=== Java 8 and Dropwizard 3
-
-If you want to use Dropwizard 3 with FlexyPool 2.x, then you need to use the following Maven dependency:
+[NOTE]
+====
+If you're using Java 8 (or later)m, and you want to use the older Dropwizard Metrics 3 framework, you should add the following dependency to your project:
 
 [source,xml]
 ----
@@ -36,15 +37,27 @@ If you want to use Dropwizard 3 with FlexyPool 2.x, then you need to use the fol
     <version>${flexy-pool.version}</version>
 </dependency>
 ----
+====
 
-More, you need to exclude the `flexy-dropwizard-metrics` which is used for Dropwizard 4.
+== Java 6 and Java 7
+
+If you use Java 6 or Java 7, you need to use the **1.x** FlexyPool versions. 
+
+[NOTE]
+====
+Also, make sure that you exclude the `flexy-dropwizard-metrics` dependency.
+
+That's because on Java 6 and 7 FlexyPool 1.x works only with Dropwizard Metrics 3, and not with Dropwizard Metrics 4.
+====
+
+For example, if you want to use FlexyPool with Hikari on Java 6 or 7, then you need to use the following dependency:
 
 [source,xml]
 ----
 <dependency>
     <groupId>com.vladmihalcea.flexy-pool</groupId>
     <artifactId>flexy-hikaricp</artifactId>
-    <version>${flexy-pool.version}</version>
+    <version>1.3.0</version>
     <exclusions>
         <exclusion>
             <groupId>com.vladmihalcea.flexy-pool</groupId>
@@ -54,28 +67,17 @@ More, you need to exclude the `flexy-dropwizard-metrics` which is used for Dropw
 </dependency>
 ----
 
-=== Java 6 or Java 7 and Dropwizard 3
-
-FlexyPool 2 does not support Java 6 or 7. If you are using Java 6 or 7, you need to use FlexyPool 1.3.0:
-
-[source,xml]
-----
-<flexy-pool.version>1.3.0</flexy-pool.version>
-----
-
-FlexyPool 1.x works with Dropwizard 3 only, and not with Dropwizard 4.
-
-== Managed environments
+= Managed environments
 
 In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
 
 * https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
 
-== Stand-alone environments
+= Stand-alone environments
 
 For **Spring Boot**, check out this https://github.com/gavlyukovskiy/spring-boot-data-source-decorator[flexy-pool-spring-boot-starter] written by Arthur Gavlyukovskiy.
 
-=== Connection Pool Settings
+== Connection Pool Settings
 
 Depending on your current project connection pool choice you need to follow one of these guides first:
 
@@ -92,9 +94,9 @@ Depending on your current project connection pool choice you need to follow one 
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Atomikos-TransactionsEssentials-Configuration[Atomikos TransactionsEssentials]
 
-=== FlexyPool Settings
+== FlexyPool Settings
 
-==== Configuration
+=== Configuration
 
 Each FlexyPool instance requires a data source specific Configuration, which is supplied prior to constructing a FlexyPoolDataSource instance. You'll have to rename your target Data Source (e.g from *dataSource* to *poolingDataSource*), as the FlexyPool Data Source will impersonate the actual Data Source.
 
@@ -297,13 +299,13 @@ public FlexyPoolDataSource dataSource() {
 |The strategies will be applied when fetching a connection from the target connection pool. You can set up any number of strategies and they will be applied in the same order they were supplied
 |===
 
-==== Strategies
+=== Strategies
 
 A Strategy is a connection acquiring safety mechanisms, a resort that's called when a connection is not successfully fetched from the target Connection Pool. You can define your own Strategies since this is a trivial job to do.
 
 FlexyPool comes with the following default strategies
 
-===== IncrementPoolOnTimeoutConnectionAcquiringStrategy
+==== IncrementPoolOnTimeoutConnectionAcquiringStrategy
 
 This strategy will increment the target connection pool maximum size on connection acquire timeout. 
 
@@ -342,7 +344,7 @@ A DBCP example setting the *initial* maximum size and the acquiring timeout inte
 </bean>
 ----
 
-===== RetryConnectionAcquiringStrategy
+==== RetryConnectionAcquiringStrategy
 
 This strategy is useful for those connection pools lacking a connection acquiring retry mechanism
 
@@ -371,7 +373,7 @@ ____
 You should be aware that these events are published synchronously so you should avoid executing some time-consuming event handling logic because that would add an extra overhead to the current transaction and connection holding. If your event handling logic is time-consuming, you should consider submitting the event to an __ExecutorService__ and execute it in one of its own worker threads.
 ____
 
-==== Customized Metrics
+=== Customized Metrics
 
 An enterprise system must have use an integrated monitoring report tool, such as http://ganglia.sourceforge.net/[Ganglia] or http://graphite.wikidot.com/[Graphite] and it's easy to instruct FlexyPool to use a different reporting mechanism than the default ones. 
 
