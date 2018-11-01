@@ -91,7 +91,6 @@ If you want to use the https://micrometer.io/[Micrometer framework] for metrics 
 	</exclusions>
 </dependency>
 ----
-====
 
 = Managed environments
 
