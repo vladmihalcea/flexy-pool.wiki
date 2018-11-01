@@ -4,7 +4,7 @@ If you are using Java 8 or later edition of Java, then this is the latest FlexyP
 
 [source,xml]
 ----
-<flexy-pool.version>2.0.1</flexy-pool.version>
+<flexy-pool.version>2.1.1</flexy-pool.version>
 ----
 
 Make sure you add this to your *pom.xml*.
@@ -27,7 +27,7 @@ If you're using Java 8 (or later), the FlexyPool defaults to using Dropwizard Me
 
 [NOTE]
 ====
-If you're using Java 8 (or later)m, and you want to use the older Dropwizard Metrics 3 framework, you should add the following dependency to your project:
+If you're using Java 8 (or later), and you want to use the older Dropwizard Metrics 3 framework, you should add the following dependency to your project:
 
 [source,xml]
 ----
@@ -66,6 +66,32 @@ For example, if you want to use FlexyPool with Hikari on Java 6 or 7, then you n
     </exclusions>
 </dependency>
 ----
+
+== Micrometer Metrics
+
+If you want to use the https://micrometer.io/[Micrometer framework] for metrics instead of Dropwizard Metrics, then you need to add the `flexy-micrometer-metrics` dependency and exclude the `flexy-dropwizard-metrics` dependency from the connection pool-specific FlexyPool dependency (e.g. flexy-hikaricp):
+
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
+	<artifactId>flexy-micrometer-metrics</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+
+<dependency>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
+	<artifactId>flexy-hikaricp</artifactId>
+	<version>${flexy-pool.version}</version>
+	<exclusions>
+		<exclusion>
+			<groupId>com.vladmihalcea.flexy-pool</groupId>
+			<artifactId>flexy-dropwizard-metrics</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+----
+====
 
 = Managed environments
 
