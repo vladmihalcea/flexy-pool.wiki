@@ -51,11 +51,15 @@ Therefore, you can match the `PoolAdapter` implementation with the Maven depende
 
 The advantage of using either `Atomikos5PoolAdapter` or `Atomikos4PoolAdapter` is that FlexyPool does not need to delegate calls from the `AtomikosPoolAdapter`, therefore increasing performance.
 
-=== Data Source Specific Configuration
+=== DataSource configuration
+
+Assuming you are using the following `AtomikosDataSourceBean`:
 
 [source,xml]
 ----
-<bean id="poolingDataSource" class="com.atomikos.jdbc.AtomikosDataSourceBean" init-method="init"
+<bean id="poolingDataSource" 
+      class="com.atomikos.jdbc.AtomikosDataSourceBean" 
+      init-method="init"
       destroy-method="close">
     <property name="uniqueResourceName" value="testDataSource"/>
     <property name="xaDataSourceClassName" value="org.hsqldb.jdbc.pool.JDBCXADataSource"/>
@@ -71,7 +75,12 @@ The advantage of using either `Atomikos5PoolAdapter` or `Atomikos4PoolAdapter` i
     </property>
 </bean>
 ----
-==== Spring Java-Bean Configuration
+
+The FlexyPool Atomikos configuration depends on the FlexyPool Atomikos dependency you have configured in your project.
+
+==== The `flexypool-atomikos` configuration
+
+If you're using the `flexypool-atomikos` dependency, you can configure FlexyPool using the following Spring Java-Bean Configuration:
 
 [source,java]
 ----
@@ -79,19 +88,18 @@ The advantage of using either `Atomikos5PoolAdapter` or `Atomikos4PoolAdapter` i
 public class FlexyPoolConfiguration {
 
     @Autowired
-    private AtomikosDataSourceBean poolingDataSource;
+    private DataSource poolingDataSource;
 
     @Value("${flexy.pool.uniqueId}")
     private String uniqueId;
 
     @Bean
-    public Configuration<AtomikosDataSourceBean> configuration() {
-        return new Configuration.Builder<AtomikosDataSourceBean>(
+    public Configuration<DataSource> configuration() {
+        return new Configuration.Builder<DataSource>(
                 uniqueId,
                 poolingDataSource,
                 AtomikosPoolAdapter.FACTORY
         )
-        .setConnectionProxyFactory(JdkConnectionProxyFactory.INSTANCE)
         .setJmxEnabled(true)
         .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
         .build();
@@ -99,14 +107,17 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<AtomikosDataSourceBean> configuration = configuration();
-        return new FlexyPoolDataSource<AtomikosDataSourceBean>(configuration,
+        Configuration<DataSource> configuration = configuration();
+        return new FlexyPoolDataSource<DataSource>(configuration,
                 new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
                 new RetryConnectionAcquiringStrategy.Factory(2)
         );
     }
 }
 ----
+
+Or you could use the legacy XML-based Spring configuration:
+
 ==== Spring XML Configuration
 [source,xml]
 ----
@@ -131,4 +142,84 @@ public class FlexyPoolConfiguration {
         </array>
     </constructor-arg>
 </bean>
+----
+
+==== The `flexypool-atomikos5` configuration
+
+For the Atomikos 5 dependency, the Java-based configuration can use the Atomikos 5-specific `com.atomikos.jdbc.internal.AbstractDataSourceBean` which is extended by either the JTA-specific `AtomikosDataSourceBean` or the RESOURCE_LOCAL-specific `AtomikosNonXADataSourceBean`.
+
+Also, since we are using Atomikos 5, we can use the `Atomikos5PoolAdapter` instead of the legacy `AtomikosPoolAdapter`:
+
+[source,java]
+----
+@org.springframework.context.annotation.Configuration
+public class FlexyPoolConfiguration {
+
+    @Autowired
+    private AbstractDataSourceBean poolingDataSource;
+
+    @Value("${flexy.pool.uniqueId}")
+    private String uniqueId;
+
+    @Bean
+    public Configuration<AbstractDataSourceBean> configuration() {
+        return new Configuration.Builder<AbstractDataSourceBean>(
+                uniqueId,
+                poolingDataSource,
+                Atomikos5PoolAdapter.INSTANCE
+        )
+        .setJmxEnabled(true)
+        .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
+        .build();
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<AbstractDataSourceBean> configuration = configuration();
+        return new FlexyPoolDataSource<AbstractDataSourceBean>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+                new RetryConnectionAcquiringStrategy.Factory(2)
+        );
+    }
+}
+----
+
+==== The `flexypool-atomikos4` configuration
+
+For the Atomikos 4 dependency, the Java-based configuration can use the Atomikos 4-specific `com.atomikos.jdbc.AbstractDataSourceBean` which is extended by either the JTA-specific `AtomikosDataSourceBean` or the RESOURCE_LOCAL-specific `AtomikosNonXADataSourceBean`.
+
+Also, since we are using Atomikos 4, we can use the `Atomikos4PoolAdapter` instead of the legacy `AtomikosPoolAdapter`:
+
+[source,java]
+----
+@org.springframework.context.annotation.Configuration
+public class FlexyPoolConfiguration {
+
+    @Autowired
+    private AbstractDataSourceBean poolingDataSource;
+
+    @Value("${flexy.pool.uniqueId}")
+    private String uniqueId;
+
+    @Bean
+    public Configuration<AbstractDataSourceBean> configuration() {
+        return new Configuration.Builder<AbstractDataSourceBean>(
+                uniqueId,
+                poolingDataSource,
+                Atomikos4PoolAdapter.INSTANCE
+        )
+        .setJmxEnabled(true)
+        .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
+        .build();
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public FlexyPoolDataSource dataSource() {
+        Configuration<AbstractDataSourceBean> configuration = configuration();
+        return new FlexyPoolDataSource<AbstractDataSourceBean>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
+                new RetryConnectionAcquiringStrategy.Factory(2)
+        );
+    }
+}
 ----
