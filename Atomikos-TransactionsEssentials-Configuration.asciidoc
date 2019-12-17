@@ -166,7 +166,7 @@ public class FlexyPoolConfiguration {
         return new Configuration.Builder<AbstractDataSourceBean>(
                 uniqueId,
                 poolingDataSource,
-                Atomikos5PoolAdapter.INSTANCE
+                Atomikos5PoolAdapter.FACTORY
         )
         .setJmxEnabled(true)
         .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
@@ -206,7 +206,7 @@ public class FlexyPoolConfiguration {
         return new Configuration.Builder<AbstractDataSourceBean>(
                 uniqueId,
                 poolingDataSource,
-                Atomikos4PoolAdapter.INSTANCE
+                Atomikos4PoolAdapter.FACTORY
         )
         .setJmxEnabled(true)
         .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
