@@ -2,6 +2,8 @@
 
 === Maven dependency
 
+Traditionally, the `flexy-atomikos` is the dependency you should use for Atomikos TranscationEssentials.
+
 [source,xml]
 ----
 <dependency>
@@ -10,6 +12,44 @@
 	<version>${flexy-pool.version}</version>
 </dependency>
 ----
+
+However, since [version 5](https://www.atomikos.com/Blog/ExtremeTransactions5dot0), Atomikos has changed the package names of the `AtomikosDataSourceBean`, hence FlexyPool 2.2.0 added support for Atomikos 5 while maintaining backward compatibility with Atomikos 4 or previous versions.
+
+==== Maven dependency for Atomikos 5
+
+If you're using Atomikos 5, it's much more efficient to set this dependency instead of the legacy `flexy-atomikos`:
+
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
+	<artifactId>flexy-atomikos5</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
+
+==== Maven dependency for Atomikos 4 or older
+
+Also, for Atomikos 4 or older releases, it's much more efficient to use the `flexy-atomikos4` dependency:
+
+[source,xml]
+----
+<dependency>
+	<groupId>com.vladmihalcea.flexy-pool</groupId>
+	<artifactId>flexy-atomikos4</artifactId>
+	<version>${flexy-pool.version}</version>
+</dependency>
+----
+
+The difference between using the `flexy-atomikos` on one hand or the `flexy-atomikos5` or `flexy-atomikos4` on the other lies in the `PoolAdapter` implementation you have to use.
+
+Therefore, you can match the `PoolAdapter` implementation with the Maven dependency you configured according to the following compatibility matrix:
+
+`flexy-atomikos`:: For the legacy dependency, you can use `AtomikosPoolAdapter`, which will delegate calls to either `Atomikos5PoolAdapter` or `Atomikos4PoolAdapter` based on the type of the provided target `DataSource`.
+`flexy-atomikos5`:: For the Atomikos 5-specific dependency, you can use the `Atomikos5PoolAdapter`.
+`flexy-atomikos4`:: For the Atomikos 4-specific dependency, you can use the `Atomikos4PoolAdapter`.
+
+The advantage of using either `Atomikos5PoolAdapter` or `Atomikos4PoolAdapter` is that FlexyPool does not need to delegate calls from the `AtomikosPoolAdapter`, therefore increasing performance.
 
 === Data Source Specific Configuration
 
