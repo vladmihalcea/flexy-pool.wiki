@@ -198,6 +198,7 @@ public class FlexyPoolConfiguration {
         .setMetricsFactory(MetricsFactoryResolver.INSTANCE.resolve())
         .setConnectionProxyFactory(ConnectionDecoratorFactoryResolver.INSTANCE.resolve())
         .setMetricLogReporterMillis(TimeUnit.SECONDS.toMillis(5))
+        .setMetricNamingUniqueName(UniqueNamingStrategy.INSTANCE)
         .setJmxEnabled(true)
         .setJmxAutoStart(true)
         .setConnectionAcquireTimeThresholdMillis(50L)
@@ -275,6 +276,12 @@ public class FlexyPoolConfiguration {
 |true
 |TimeUnit.MINUTES.toMillis(5)
 |Specifies the metrics log reported interval
+
+|metricNamingUniqueName
+|Supplied through Configuration.Builder setMetricNamingUniqueName
+|true
+|com.vladmihalcea.flexypool.strategy.DefaultNamingStrategy
+|Specifies a class name that implements the `MetricNamingStrategy` interface
 
 |eventListenerResolver
 |Supplied through Configuration.Builder setEventListenerResolver
