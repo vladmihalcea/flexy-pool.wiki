@@ -26,20 +26,18 @@ This is very handy since most connection pools offer a limited set of dynamic co
  * [Apache DBCP](http://commons.apache.org/proper/commons-dbcp/)
  * [Apache DBCP2](http://commons.apache.org/proper/commons-dbcp/)
  * [C3P0](http://www.mchange.com/projects/c3p0/)
- * [BoneCP](http://jolbox.com/)
  * [HikariCP](http://brettwooldridge.github.io/HikariCP/)
  * [Tomcat CP](http://tomcat.apache.org/tomcat-7.0-doc/jdbc-pool.html)
  * [Vibur DBCP](http://www.vibur.org/)
  * [Druid](https://github.com/alibaba/druid/)
- * [Bitronix Transaction Manager](https://github.com/bitronix/btm)
  * [Atomikos TransactionsEssentials](http://www.atomikos.com/Main/TransactionsEssentials)
 * statistics support
  * concurrent connections histogram
  * concurrent connection requests histogram
- * data source connection acquiring time histogram
+ * data source connection acquisition time histogram
  * connection lease time histogram
  * maximum pool size histogram
- * total connection acquiring time histogram
+ * total connection acquisition time histogram
  * overflow pool size histogram
  * retries attempts histogram
  
@@ -135,22 +133,7 @@ Or, if you prefer reading books, you are going to love my [High-Performance Java
     </tr>
     <tr>
         <td width="20%">
-            <a href="http://www.mitchandmates.com/"><img src="http://www.mitchandmates.com/uploads/images/logo_mitchandmates.png" height="34" width="150"/></a>
-        </td>
-        <td width="80%">
-            <p>Mitch&Mates is a software company specializing in products and services for health care.</p>
-            <blockquote>
-            Mitch&Mates uses FlexyPool in all it's environments. It gives us the ability to measure performance and scalability, detect potential flaws and improve intensive loads.
-            <br>
-            Additionally, we compared several connection pool libraries which decided us to switch to another provider.
-            <br>
-            -- <cite>Bram Mommaerts, Software Engineer, Mitch&Mates NV</cite>
-            </blockquote>
-        </td>
-    </tr>
-    <tr>
-        <td width="20%">
-            <a href="https://www.scentbird.com/"><img src="http://cdn.scentbird.com/github-logo-no-shadow.svg" width="150"/></a>
+            <a href="https://www.scentbird.com/"><img src="https://cdn.scentbird.com/github-logo-no-shadow.svg" width="150"/></a>
         </td>
         <td width="80%">
         <p>Scentbird is a website that allows its subscribers to try hundreds of designer fragrances at very affordable prices.</p>
@@ -167,6 +150,6 @@ Or, if you prefer reading books, you are going to love my [High-Performance Java
 
 ### Requirements
 
-* Java 1.8 or above for all modules but the *flexy-pool-core-java9* which requires at least Java 1.9
+* Java 17 or above
 * [Dropwizard Metrics 4](https://metrics.dropwizard.io/4.0.0/) or [Micrometer](https://micrometer.io/)
 * SLF4J

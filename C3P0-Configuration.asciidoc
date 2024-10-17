@@ -29,7 +29,7 @@
 [source,java]
 ----
 @org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+public class FlexyPoolBeanConfiguration {
 
     @Autowired
     private ComboPooledDataSource poolingDataSource;
@@ -38,8 +38,8 @@ public class FlexyPoolConfiguration {
     private String uniqueId;
 
     @Bean
-    public Configuration<ComboPooledDataSource> configuration() {
-        return new Configuration.Builder<ComboPooledDataSource>(
+    public FlexyPoolConfiguration<ComboPooledDataSource> configuration() {
+        return new FlexyPoolConfiguration.Builder<ComboPooledDataSource>(
                 uniqueId,
                 poolingDataSource,
                 C3P0PoolAdapter.FACTORY
@@ -53,10 +53,10 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<ComboPooledDataSource> configuration = configuration();
+        FlexyPoolConfiguration<ComboPooledDataSource> configuration = configuration();
         return new FlexyPoolDataSource<ComboPooledDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-                new RetryConnectionAcquiringStrategy.Factory(2)
+                new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
@@ -76,10 +76,10 @@ public class FlexyPoolConfiguration {
 	<constructor-arg ref="configuration"/>
 	<constructor-arg>
 		<array>
-			<bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory">
+			<bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory">
 				<constructor-arg value="5"/>
 			</bean>
-			<bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
+			<bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquisitionStrategy.Factory">
 				<constructor-arg value="2"/>
 			</bean>
 		</array>

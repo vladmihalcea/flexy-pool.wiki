@@ -1,71 +1,13 @@
-= Java 8 or later
+= Java 17 or later
 
-If you are using Java 8 or later edition of Java, then this is the latest FlexyPool release version:
+This is the latest FlexyPool release version:
 
 [source,xml]
 ----
-<flexy-pool.version>2.2.3</flexy-pool.version>
+<flexy-pool.version>3.0.0</flexy-pool.version>
 ----
 
 Make sure you add this to your *pom.xml*.
-
-[NOTE]
-====
-If you are using Java 1.9 or above you might want to add the following dependency:
-
-[source,xml]
-----
-<dependency>
-    <groupId>com.vladmihalcea.flexy-pool</groupId>
-    <artifactId>flexy-pool-core-java9</artifactId>
-    <version>${flexy-pool.version}</version>
-</dependency>
-----
-====
-
-If you're using Java 8 (or later), the FlexyPool defaults to using Dropwizard Metrics 4.
-
-[NOTE]
-====
-If you're using Java 8 (or later), and you want to use the older Dropwizard Metrics 3 framework, you should add the following dependency to your project:
-
-[source,xml]
-----
-<dependency>
-    <groupId>com.vladmihalcea.flexy-pool</groupId>
-    <artifactId>flexy-dropwizard3-metrics</artifactId>
-    <version>${flexy-pool.version}</version>
-</dependency>
-----
-====
-
-== Java 6 and Java 7
-
-If you use Java 6 or Java 7, you need to use the **1.x** FlexyPool versions. 
-
-[NOTE]
-====
-Also, make sure that you exclude the `flexy-dropwizard-metrics` dependency.
-
-That's because on Java 6 and 7 FlexyPool 1.x works only with Dropwizard Metrics 3, and not with Dropwizard Metrics 4.
-====
-
-For example, if you want to use FlexyPool with Hikari on Java 6 or 7, then you need to use the following dependency:
-
-[source,xml]
-----
-<dependency>
-    <groupId>com.vladmihalcea.flexy-pool</groupId>
-    <artifactId>flexy-hikaricp</artifactId>
-    <version>1.3.0</version>
-    <exclusions>
-        <exclusion>
-            <groupId>com.vladmihalcea.flexy-pool</groupId>
-            <artifactId>flexy-dropwizard-metrics</artifactId>
-        </exclusion>
-    </exclusions>
-</dependency>
-----
 
 == Micrometer Metrics
 
@@ -92,12 +34,6 @@ If you want to use the https://micrometer.io/[Micrometer framework] for metrics 
 </dependency>
 ----
 
-= Managed environments
-
-In a managed environment (e.g. *Java EE*), we need to use a declarative configuration model:
-
-* https://github.com/vladmihalcea/flexy-pool/wiki/Java-EE-Configuration[Java EE]
-
 = Stand-alone environments
 
 For **Spring Boot**, check out this https://github.com/gavlyukovskiy/spring-boot-data-source-decorator[flexy-pool-spring-boot-starter] written by Arthur Gavlyukovskiy.
@@ -112,11 +48,9 @@ Depending on your current project connection pool choice you need to follow one 
 ** https://github.com/vladmihalcea/flexy-pool/wiki/C3P0-Configuration[C3P0]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/HikariCP-Configuration[HikariCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/TomcatCP-Configuration[TomcatCP]
-** https://github.com/vladmihalcea/flexy-pool/wiki/BoneCP-Configuration[BoneCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Vibur-DBCP-Configuration[Vibur DBCP]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Druid-Configuration[Druid]
 * JTA Transaction Managers
-** https://github.com/vladmihalcea/flexy-pool/wiki/Bitronix-Transaction-Manager-Configuration[Bitronix Transaction Manager]
 ** https://github.com/vladmihalcea/flexy-pool/wiki/Atomikos-TransactionsEssentials-Configuration[Atomikos TransactionsEssentials]
 
 == FlexyPool Settings
@@ -129,21 +63,21 @@ A full Configuration would look like this:
 
 [source,java]
 ----
-@org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+@Configuration
+public class FlexyPoolBeanConfiguration {
 
-    public static class ConnectionAcquireTimeThresholdExceededEventListener
-            extends EventListener<ConnectionAcquireTimeThresholdExceededEvent> {
+    public static class ConnectionAcquisitionTimeThresholdExceededEventListener
+            extends EventListener<ConnectionAcquisitionTimeThresholdExceededEvent> {
 
         public static final Logger LOGGER = LoggerFactory.getLogger(
-                ConnectionAcquireTimeThresholdExceededEventListener.class);
+                ConnectionAcquisitionTimeThresholdExceededEventListener.class);
 
-        public ConnectionAcquireTimeThresholdExceededEventListener() {
-            super(ConnectionAcquireTimeThresholdExceededEvent.class);
+        public ConnectionAcquisitionTimeThresholdExceededEventListener() {
+            super(ConnectionAcquisitionTimeThresholdExceededEvent.class);
         }
 
         @Override
-        public void on(ConnectionAcquireTimeThresholdExceededEvent event) {
+        public void on(ConnectionAcquisitionTimeThresholdExceededEvent event) {
             LOGGER.info("Caught event {}", event);
         }
     }
@@ -164,36 +98,34 @@ public class FlexyPoolConfiguration {
         }
     }
 
-    public static class ConnectionAcquireTimeoutEventListener
-            extends EventListener<ConnectionAcquireTimeoutEvent> {
+    public static class ConnectionAcquisitionTimeoutEventListener
+            extends EventListener<ConnectionAcquisitionTimeoutEvent> {
 
         public static final Logger LOGGER = LoggerFactory.getLogger(
-                ConnectionAcquireTimeoutEventListener.class);
+                ConnectionAcquisitionTimeoutEventListener.class);
 
-        public ConnectionAcquireTimeoutEventListener() {
-            super(ConnectionAcquireTimeoutEvent.class);
+        public ConnectionAcquisitionTimeoutEventListener() {
+            super(ConnectionAcquisitionTimeoutEvent.class);
         }
 
         @Override
-        public void on(ConnectionAcquireTimeoutEvent event) {
+        public void on(ConnectionAcquisitionTimeoutEvent event) {
             LOGGER.info("Caught event {}", event);
         }
     }
-    
+
     @Autowired
-    private PoolingDataSource poolingDataSource;
+    private HikariDataSource poolingDataSource;
 
     @Value("${flexy.pool.uniqueId}")
     private String uniqueId;
 
-    
-
     @Bean
-    public Configuration<PoolingDataSource> configuration() {
-        return new Configuration.Builder<PoolingDataSource>(
+    public FlexyPoolConfiguration<HikariDataSource> configuration() {
+        return new FlexyPoolConfiguration.Builder<HikariDataSource>(
                 uniqueId,
                 poolingDataSource,
-                BitronixPoolAdapter.FACTORY
+                HikariCPPoolAdapter.FACTORY
         )
         .setMetricsFactory(MetricsFactoryResolver.INSTANCE.resolve())
         .setConnectionProxyFactory(ConnectionDecoratorFactoryResolver.INSTANCE.resolve())
@@ -201,27 +133,22 @@ public class FlexyPoolConfiguration {
         .setMetricNamingUniqueName(UniqueNamingStrategy.INSTANCE)
         .setJmxEnabled(true)
         .setJmxAutoStart(true)
-        .setConnectionAcquireTimeThresholdMillis(50L)
+        .setConnectionAcquisitionTimeThresholdMillis(50L)
         .setConnectionLeaseTimeThresholdMillis(250L)
-        .setEventListenerResolver(new EventListenerResolver() {
-            @Override
-            public List<EventListener<? extends Event>> resolveListeners() {
-                return Arrays.<EventListener<? extends Event>>asList(
-                    new ConnectionAcquireTimeoutEventListener(),
-                    new ConnectionAcquireTimeThresholdExceededEventListener(),
-                    new ConnectionLeaseTimeThresholdExceededEventListener()
-                );
-            }
-        })
+        .setEventListenerResolver(() -> Arrays.<EventListener<? extends Event>>asList(
+				new ConnectionAcquisitionTimeoutEventListener(),
+				new ConnectionAcquisitionTimeThresholdExceededEventListener(),
+				new ConnectionLeaseTimeThresholdExceededEventListener()
+		) )
         .build();
     }
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<PoolingDataSource> configuration = configuration();
-        return new FlexyPoolDataSource<PoolingDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-                new RetryConnectionAcquiringStrategy.Factory(2)
+        FlexyPoolConfiguration<HikariDataSource> configuration = configuration();
+        return new FlexyPoolDataSource<HikariDataSource>(configuration,
+                new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
@@ -236,67 +163,67 @@ public class FlexyPoolConfiguration {
 |Description
 
 |uniqueName
-|Supplied through Configuration.Builder constructor
+|Supplied through FlexyPoolConfiguration.Builder constructor
 |false
 |N/A
 |Each FlexyPool instance requires a unique name so that JMX domains won't clash
 
 |targetDataSource
-|Supplied through Configuration.Builder constructor
+|Supplied through FlexyPoolConfiguration.Builder constructor
 |false
 |N/A
 |The target DataSource we are monitoring
 
 |poolAdapterFactory
-|Supplied through Configuration.Builder constructor
+|Supplied through FlexyPoolConfiguration.Builder constructor
 |false
 |N/A
 |The specific pool adaptor factory associated with the target DataSource
 
 |metricsFactory
-|Supplied through Configuration.Builder setMetricsFactory
+|Supplied through FlexyPoolConfiguration.Builder setMetricsFactory
 |true
 |DropwizardMetrics.FACTORY
 |The metrics factory allows customizing the metrics implementation. A https://dropwizard.github.io/metrics/[Dropwizard Metrics] implementation is being supplied
 
 |connectionProxyFactory
-|Supplied through Configuration.Builder setConnectionProxyFactory
+|Supplied through FlexyPoolConfiguration.Builder setConnectionProxyFactory
 |true
 |ConnectionDecoratorFactory.INSTANCE
 |The connection proxy provider. You can choose between decorating Connections and a JDK Dynamic Proxies implementation
 
 |jmxEnabled
-|Supplied through Configuration.Builder setJmxEnabled
+|Supplied through FlexyPoolConfiguration.Builder setJmxEnabled
 |true
 |true
 |Specifies if the JMX service is enabled
 
 |metricLogReporterMillis
-|Supplied through Configuration.Builder setMetricLogReporterMillis
+|Supplied through FlexyPoolConfiguration.Builder setMetricLogReporterMillis
 |true
 |TimeUnit.MINUTES.toMillis(5)
 |Specifies the metrics log reported interval
 
 |metricNamingUniqueName
-|Supplied through Configuration.Builder setMetricNamingUniqueName
+|Supplied through FlexyPoolConfiguration.Builder setMetricNamingUniqueName
 |true
 |com.vladmihalcea.flexypool.strategy.DefaultNamingStrategy
 |Specifies a class name that implements the `MetricNamingStrategy` interface
 
 |eventListenerResolver
-|Supplied through Configuration.Builder setEventListenerResolver
+|Supplied through FlexyPoolConfiguration.Builder setEventListenerResolver
 |true
 |N/A
 |Specifies a class name responsible for supplying the EventListener implementations
 
-|connectionAcquireTimeThresholdMillis 
-|Supplied through Configuration.Builder setConnectionAcquireTimeThresholdMillis
+|connectionAcquisitionTimeThresholdMillis 
+|Supplied through FlexyPoolConfiguration.Builder setConnectionAcquisitionTimeThresholdMillis
 |true
 |Long.MAX_VALUE
-|Specifies a time threshold for the connection acquire request. When the time limit is exceeded a log entry will be generated and a ConnectionAcquireTimeThresholdExceededEvent will be published.
+|Specifies a time threshold for the connection acquisition request. When the time limit is exceeded a log entry will be generated and a ConnectionAcquisitionTimeThresholdExceededEvent will be published.
 
 |connectionLeaseTimeThresholdMillis 
-|Supplied through Configuration.Builder setConnectionLeaseTimeThresholdMillis
+|Supplied through FlexyPoolConfiguration.Builder setConnectionLeaseTimeThresholdMillis
 |true
 |Long.MAX_VALUE
 |Specifies a time threshold for the connection lease. When the time limit is exceeded a log entry will be generated and a ConnectionLeaseTimeThresholdExceededEvent will be published.
@@ -310,8 +237,8 @@ public class FlexyPoolConfiguration {
 public FlexyPoolDataSource dataSource() {
 	Configuration<HikariDataSource> configuration = configuration();
 	return new FlexyPoolDataSource<HikariDataSource>(configuration,
-			new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-			new RetryConnectionAcquiringStrategy.Factory(2)
+			new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+			new RetryConnectionAcquisitionStrategy.Factory(2)
 	);
 }
 ----
@@ -337,9 +264,9 @@ A Strategy is a connection acquiring safety mechanisms, a resort that's called w
 
 FlexyPool comes with the following default strategies
 
-==== IncrementPoolOnTimeoutConnectionAcquiringStrategy
+==== IncrementPoolOnTimeoutConnectionAcquisitionStrategy
 
-This strategy will increment the target connection pool maximum size on connection acquire timeout. 
+This strategy will increment the target connection pool maximum size on connection acquisition timeout. 
 
 [cols="3*", options="header"] 
 |===
@@ -356,7 +283,7 @@ This strategy will increment the target connection pool maximum size on connecti
 |If the connection acquiring time takes more than this value a pool size increment is attempted. If this value is not supplied, the target pool timeout will be used instead, so that when the target pool throws a timeout exception the pool size increment is attempted.
 |===
 
-The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquire timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
+The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquisition timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/architecture/OverFlowPoolSize.png[OverFlowPoolSize]
 
@@ -376,7 +303,7 @@ A DBCP example setting the *initial* maximum size and the acquiring timeout inte
 </bean>
 ----
 
-==== RetryConnectionAcquiringStrategy
+==== RetryConnectionAcquisitionStrategy
 
 This strategy is useful for those connection pools lacking a connection acquiring retry mechanism
 
@@ -395,8 +322,8 @@ This strategy is useful for those connection pools lacking a connection acquirin
 
 You can register your own event handlers for the following events:
 
-* ConnectionAcquireTimeoutEvent (generated when a connection acquire timeout exception is thrown)
-* ConnectionAcquireTimeThresholdExceededEvent (generated when the connection acquire threshold given by the __connectionAcquireTimeThresholdMillis__ configuration property is exceeded)
+* ConnectionAcquisitionTimeoutEvent (generated when a connection acquisition timeout exception is thrown)
+* ConnectionAcquisitionTimeThresholdExceededEvent (generated when the connection acquisition threshold given by the __connectionAcquisitionTimeThresholdMillis__ configuration property is exceeded)
 * ConnectionLeaseTimeThresholdExceededEvent (generated when the connection lease threshold given by the __connectionLeaseTimeThresholdMillis__ configuration property is exceeded)
 
 To supply the custom event listeners you should use the __eventListenerResolver__ configuration property.
@@ -413,131 +340,21 @@ You may wish to customize different Reservoirs for specific Metrics or to use a 
 
 [source,java]
 ----
-@org.springframework.context.annotation.Configuration
-public class DataSourceConfiguration {
-
-    @Value("${data.source.type}")
-    private String dataSourceType;
-
-    @Value("${data.source.className}")
-    private Class<?> dataSourceClassName;
-
-    @Value("${data.source.uniqueName}")
-    private String dataSourceUniqueName;
-
-    @Value("${data.source.minPoolSize}")
-    private int dataSourceMinPoolSize;
-
-    @Value("${data.source.maxPoolSize}")
-    private int dataSourceMaxPoolSize;
-
-    @Value("${data.source.maxIdleTime}")
-    private int dataSourceMaxIdleTime;
-
-    @Value("${data.source.acquisitionTimeout}")
-    private int dataSourceAcquisitionTimeout;
-
-    @Value("${data.source.connectionAcquireTimeoutMillis}")
-    private int dataSourceConnectionAcquireTimeoutMillis;
-
-    @Value("${data.source.shareTransactionConnections}")
-    private boolean shareTransactionConnections;
-
-    @Value("${data.source.maxOverflow}")
-    private int dataSourceMaxOverflow;
-
-    @Value("${data.source.retryAttempts}")
-    private int dataSourceRetryAttempts;
-
-    @Value("${jdbc.url}")
-    private String dataSourceUrl;
-
-    @Value("${jdbc.username}")
-    private String dataSourceUsername;
-
-    @Value("${jdbc.password}")
-    private String dataSourcePassword;
-
-    @Value("${app.home}")
-    private String applicationHome;
-
-    private Map<String, Properties> dataSourceDriverPropertiesMap;
-
-    public DataSourceConfiguration(Map<String, Properties> dataSourceDriverPropertiesMap) {
-        this.dataSourceDriverPropertiesMap = dataSourceDriverPropertiesMap;
-    }
-
-    @Bean(initMethod = "init", destroyMethod = "close")
-    public PoolingDataSource poolingDataSource() {
-        PoolingDataSource poolingDataSource = new PoolingDataSource();
-        poolingDataSource.setClassName(dataSourceClassName.getName());
-        poolingDataSource.setUniqueName(dataSourceUniqueName);
-        poolingDataSource.setMinPoolSize(dataSourceMinPoolSize);
-        poolingDataSource.setMaxPoolSize(dataSourceMaxPoolSize);
-        poolingDataSource.setMaxIdleTime(dataSourceMaxIdleTime);
-        poolingDataSource.setAcquisitionTimeout(dataSourceAcquisitionTimeout);
-        poolingDataSource.setShareTransactionConnections(shareTransactionConnections);
-        poolingDataSource.setDriverProperties(dataSourceDriverPropertiesMap.get(dataSourceType));
-        return poolingDataSource;
-    }
-
-    @Bean
-    public Configuration<PoolingDataSource> configuration() {
-        return new Configuration.Builder<PoolingDataSource>(
-                DataSourceConfiguration.class.getSimpleName(),
-                poolingDataSource(),
-                BitronixPoolAdapter.FACTORY
-        )
-        .setMetricsFactory(new MetricsFactory() {
-            @Override
-            public Metrics newInstance(ConfigurationProperties configurationProperties) {
-                return new DropwizardMetrics(configurationProperties, new ReservoirFactory() {
-                    @Override
-                    public Reservoir newInstance(Class<? extends Metric> metricClass, String metricName) {
-                        if(Timer.class.isAssignableFrom(metricClass)) {
-                            return new ExponentiallyDecayingReservoir(1028 * 8, 0.015);
-                        } else if(FlexyPoolDataSource.CONCURRENT_CONNECTIONS_HISTOGRAM.equals(metricName) ||
-                                FlexyPoolDataSource.CONCURRENT_CONNECTION_REQUESTS_HISTOGRAM.equals(metricName)) {
-                            return new ExponentiallyDecayingReservoir(1028 * 16, 0.015);
-                        }
-                        return new ExponentiallyDecayingReservoir();
-                    }
-                }, new MetricsLifeCycleCallback() {
-
-                    private CsvReporter csvReporter;
-
-                    @Override
-                    public MetricsLifeCycleCallback init(ConfigurationProperties configurationProperties, MetricRegistry metricRegistry) {
-                        File metricsFolder = new File(applicationHome, "metrics");
-                        metricsFolder.mkdirs();
-                        csvReporter = CsvReporter.forRegistry(metricRegistry)
-                                .build(metricsFolder);
-                        return this;
-                    }
-
-                    @Override
-                    public void start() {
-                        csvReporter.start(15, TimeUnit.SECONDS);
-                    }
-
-                    @Override
-                    public void stop() {
-                        csvReporter.stop();
-                    }
-                });
-            }
-        })
-        .build();
-    }
-
-    @Bean(initMethod = "start", destroyMethod = "stop")
-    public FlexyPoolDataSource dtfDataSource() {
-        Configuration<PoolingDataSource> configuration = configuration();
-        return new FlexyPoolDataSource<PoolingDataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(dataSourceMaxOverflow,
-                        dataSourceConnectionAcquireTimeoutMillis),
-                new RetryConnectionAcquiringStrategy.Factory(dataSourceRetryAttempts)
-        );
-    }
-}
+FlexyPoolConfiguration<DataSource> configuration = new FlexyPoolConfiguration.Builder<>(
+		"unique",
+		dataSource,
+		poolAdapterFactory
+	)
+	.setConnectionProxyFactory(connectionProxyFactory)
+	.setJmxAutoStart(true)
+	.setJmxEnabled(true)
+	.setMetricLogReporterMillis(120)
+	.setMetricsFactory(
+		configurationProperties -> new DropwizardMetrics(
+			configurationProperties,
+			metricRegistry,
+			(metricClass, metricName) -> new ExponentiallyDecayingReservoir()
+		)
+	)
+	.build();
 ----

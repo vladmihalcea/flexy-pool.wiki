@@ -26,7 +26,7 @@
     </bean>
 ----
 ____
-You should not use *IncrementPoolOnTimeoutConnectionAcquiringStrategy* because Vibur DBCP does not support pool resizing natively, as C3P0. This way, it's impossible to guarantee what will happen to the current acquired connections one the pool has to be destroyed and recreated, only to take into consideration the new pool size.
+You should not use *IncrementPoolOnTimeoutConnectionAcquisitionStrategy* because Vibur DBCP does not support pool resizing natively, as C3P0. This way, it's impossible to guarantee what will happen to the current acquired connections one the pool has to be destroyed and recreated, only to take into consideration the new pool size.
 
 If you use it, you'll get an *UnsupportedOperationException* whenever the max pool size is about to be changed.
 ____
@@ -36,7 +36,7 @@ ____
 [source,java]
 ----
 @org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+public class FlexyPoolBeanConfiguration {
 
     @Autowired
     private ViburDBCPDataSource poolingDataSource;
@@ -45,8 +45,8 @@ public class FlexyPoolConfiguration {
     private String uniqueId;
 
     @Bean
-    public Configuration<ViburDBCPDataSource> configuration() {
-        return new Configuration.Builder<ViburDBCPDataSource>(
+    public FlexyPoolConfiguration<ViburDBCPDataSource> configuration() {
+        return new FlexyPoolConfiguration.Builder<ViburDBCPDataSource>(
                 uniqueId,
                 poolingDataSource,
                 ViburDBCPPoolAdapter.FACTORY
@@ -55,9 +55,9 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<ViburDBCPDataSource> configuration = configuration();
+        FlexyPoolConfiguration<ViburDBCPDataSource> configuration = configuration();
         return new FlexyPoolDataSource<ViburDBCPDataSource>(configuration,
-                new RetryConnectionAcquiringStrategy.Factory(2)
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
@@ -77,7 +77,7 @@ public class FlexyPoolConfiguration {
     <constructor-arg ref="configuration"/>
     <constructor-arg>
         <array>
-            <bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
+            <bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquisitionStrategy.Factory">
                 <constructor-arg value="2"/>
             </bean>
         </array>

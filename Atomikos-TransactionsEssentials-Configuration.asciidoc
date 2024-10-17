@@ -85,7 +85,7 @@ If you're using the `flexypool-atomikos` dependency, you can configure FlexyPool
 [source,java]
 ----
 @org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+public class FlexyPoolBeanConfiguration {
 
     @Autowired
     private DataSource poolingDataSource;
@@ -94,8 +94,8 @@ public class FlexyPoolConfiguration {
     private String uniqueId;
 
     @Bean
-    public Configuration<DataSource> configuration() {
-        return new Configuration.Builder<DataSource>(
+    public FlexyPoolConfiguration<DataSource> configuration() {
+        return new FlexyPoolConfiguration.Builder<DataSource>(
                 uniqueId,
                 poolingDataSource,
                 AtomikosPoolAdapter.FACTORY
@@ -107,10 +107,10 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<DataSource> configuration = configuration();
+        FlexyPoolConfiguration<DataSource> configuration = configuration();
         return new FlexyPoolDataSource<DataSource>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-                new RetryConnectionAcquiringStrategy.Factory(2)
+                new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
@@ -133,10 +133,10 @@ Or you could use the legacy XML-based Spring configuration:
     <constructor-arg ref="configuration"/>
     <constructor-arg>
         <array>
-            <bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory">
+            <bean class="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory">
                 <constructor-arg value="5"/>
             </bean>
-            <bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquiringStrategy.Factory">
+            <bean class="com.vladmihalcea.flexypool.strategy.RetryConnectionAcquisitionStrategy.Factory">
                 <constructor-arg value="2"/>
             </bean>
         </array>
@@ -153,7 +153,7 @@ Also, since we are using Atomikos 5, we can use the `Atomikos5PoolAdapter` inste
 [source,java]
 ----
 @org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+public class FlexyPoolBeanConfiguration {
 
     @Autowired
     private AbstractDataSourceBean poolingDataSource;
@@ -162,8 +162,8 @@ public class FlexyPoolConfiguration {
     private String uniqueId;
 
     @Bean
-    public Configuration<AbstractDataSourceBean> configuration() {
-        return new Configuration.Builder<AbstractDataSourceBean>(
+    public FlexyPoolConfiguration<AbstractDataSourceBean> configuration() {
+        return new FlexyPoolConfiguration.Builder<AbstractDataSourceBean>(
                 uniqueId,
                 poolingDataSource,
                 Atomikos5PoolAdapter.FACTORY
@@ -175,10 +175,10 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<AbstractDataSourceBean> configuration = configuration();
+        FlexyPoolConfiguration<AbstractDataSourceBean> configuration = configuration();
         return new FlexyPoolDataSource<AbstractDataSourceBean>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-                new RetryConnectionAcquiringStrategy.Factory(2)
+                new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
@@ -193,7 +193,7 @@ Also, since we are using Atomikos 4, we can use the `Atomikos4PoolAdapter` inste
 [source,java]
 ----
 @org.springframework.context.annotation.Configuration
-public class FlexyPoolConfiguration {
+public class FlexyPoolBeanConfiguration {
 
     @Autowired
     private AbstractDataSourceBean poolingDataSource;
@@ -202,8 +202,8 @@ public class FlexyPoolConfiguration {
     private String uniqueId;
 
     @Bean
-    public Configuration<AbstractDataSourceBean> configuration() {
-        return new Configuration.Builder<AbstractDataSourceBean>(
+    public FlexyPoolConfiguration<AbstractDataSourceBean> configuration() {
+        return new FlexyPoolConfiguration.Builder<AbstractDataSourceBean>(
                 uniqueId,
                 poolingDataSource,
                 Atomikos4PoolAdapter.FACTORY
@@ -215,10 +215,10 @@ public class FlexyPoolConfiguration {
 
     @Bean(initMethod = "start", destroyMethod = "stop")
     public FlexyPoolDataSource dataSource() {
-        Configuration<AbstractDataSourceBean> configuration = configuration();
+        FlexyPoolConfiguration<AbstractDataSourceBean> configuration = configuration();
         return new FlexyPoolDataSource<AbstractDataSourceBean>(configuration,
-                new IncrementPoolOnTimeoutConnectionAcquiringStrategy.Factory(5),
-                new RetryConnectionAcquiringStrategy.Factory(2)
+                new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory(5),
+                new RetryConnectionAcquisitionStrategy.Factory(2)
         );
     }
 }
