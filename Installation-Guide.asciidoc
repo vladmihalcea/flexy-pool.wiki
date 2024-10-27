@@ -4,7 +4,7 @@ This is the latest FlexyPool release version:
 
 [source,xml]
 ----
-<flexy-pool.version>3.0.1</flexy-pool.version>
+<flexy-pool.version>3.0.2</flexy-pool.version>
 ----
 
 Make sure you add this to your *pom.xml*.
@@ -274,7 +274,7 @@ This strategy will increment the target connection pool maximum size on connecti
 |Optional
 |Description
 
-|maxOverflowPoolSize
+|maxOvergrowPoolSize
 |false
 |This is the maximum limit a target connection pool can stretch to
 
@@ -283,9 +283,9 @@ This strategy will increment the target connection pool maximum size on connecti
 |If the connection acquiring time takes more than this value a pool size increment is attempted. If this value is not supplied, the target pool timeout will be used instead, so that when the target pool throws a timeout exception the pool size increment is attempted.
 |===
 
-The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overflow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquisition timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOverflowPoolSize*. 
+The connection pool has a *minimum size* and on demand it can grow up to its *maximum size*. The overgrow is a buffer of extra connections allowing the connection pool to grow beyond its initial *maximum size*. Whenever a connection acquisition timeout is detected, the current request won’t fail if the pool hasn’t grown to it’s *maxOvergrowPoolSize*.
 
-image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/architecture/OverFlowPoolSize.png[OverFlowPoolSize]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/architecture/overgrowPoolSize.png[overgrowPoolSize]
 
 It's safe to set the target connection pool acquiring timeout interval to a value that's appropriate for your application wait expectations. You might also set the connection expiring interval to free up unused connections, releasing them when they are no longer required.
 

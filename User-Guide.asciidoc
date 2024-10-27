@@ -25,8 +25,8 @@ FlexyPool records the following metrics
 |overallconnectionAcquisitionMillis
 |A time histogram for the total connection acquire interval. This is the connectionAcquisitionMillis plus the time spent by the connection acquire strategies.
 
-|overflowPoolSizeHistogram
-|A histogram of the pool size overflowing. The pool size might overflow if the IncrementPoolOnTimeoutConnectionAcquisitionStrategy is being used.
+|overgrowPoolSizeHistogram
+|A histogram of the pool size overgrowing. The pool size might overgrow if the IncrementPoolOnTimeoutConnectionAcquisitionStrategy is being used.
 
 |retryAttemptsHistogram
 |A histogram of the retry attempts number. This is incremented by the RetryConnectionAcquisitionStrategy.
@@ -127,9 +127,9 @@ image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/
 
 image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overallconnectionAcquisitionMillis.png[overallconnectionAcquisitionMillis]
 
-===== overflowPoolSizeHistogram
+===== overgrowPoolSizeHistogram
 
-image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overflowPoolSizeHistogram.png[overflowPoolSizeHistogram]
+image::https://raw.githubusercontent.com/wiki/vladmihalcea/flexy-pool/image/jmx/overgrowPoolSizeHistogram.png[overgrowPoolSizeHistogram]
 
 ===== retryAttemptsHistogram
 
